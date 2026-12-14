@@ -87,6 +87,7 @@ tr.grup td{font-weight:700;border-top:2px solid var(--line);background:var(--dum
 .ck-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;margin:8px 0}.ck-bar label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--muted)}.ck-bar select,.ck-bar input[type=search]{font:inherit;font-size:13.5px;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-width:220px}
 .ck-bar label[hidden]{display:none}.ck-bar label.ck-cb{flex-direction:row;align-items:center;gap:6px;font-weight:600;color:var(--ink);font-size:13px;padding-bottom:8px}.ck-btn{font:inherit;font-size:13px;font-weight:700;padding:7px 12px;border:1px solid var(--brand);border-radius:6px;background:var(--bg);color:var(--brand);cursor:pointer}
 #ck-tb thead th{position:sticky;top:0;background:var(--panel);z-index:1}
+:is(#pi-tb,#ck-tb) td.frz{position:sticky;z-index:2}:is(#pi-tb,#ck-tb) td.frz:not(.good):not(.warn):not(.bad){background:var(--bg)}:is(#pi-tb,#ck-tb) thead th.frz{position:sticky;z-index:4;background:var(--panel)}:is(#pi-tb,#ck-tb) .frz-e{box-shadow:inset -1px 0 0 var(--line),6px 0 6px -5px rgba(0,0,0,.25)}
 #pi-tb td.skc{text-align:center}#pi-tb .skd{display:flex;gap:6px;justify-content:center;margin-top:3px;font-weight:400}#pi-tb .skd span{display:flex;flex-direction:column;align-items:center;line-height:1.15}#pi-tb .skd b{font-size:11px;font-weight:600}#pi-tb .skd i{font-style:normal;font-size:9.5px;color:var(--muted,#6b7280);white-space:nowrap}
 #pi-tb th.pih{cursor:pointer}#pi-tb th.pih:hover{text-decoration:underline}#pi-tb .ii{font-weight:600;color:var(--accent)}
 #pi-tb thead th{position:sticky;top:0;background:var(--panel);z-index:1;color:var(--ink);font-weight:700;font-size:12px;white-space:normal;min-width:62px;text-align:center}#pi-tb thead tr+tr th{top:46px}#pi-tb th.l{text-align:left}#pi-tb th.pig{background:color-mix(in srgb,var(--brand) 14%,var(--panel));border-left:2px solid var(--line)}#pi-tb th.pis{background:var(--warn-bg)}#pi-tb th.g{border-left:2px solid var(--line)}#pi-tb td{font-size:13px}#pi-tb th[data-pi-i]{cursor:pointer}#pi-tb th[data-pi-i]:hover{text-decoration:underline;color:var(--brand)}#pi-tb th .ii{font-size:11px;color:var(--brand);margin-left:3px}
@@ -829,6 +830,7 @@ function ckRender(){
  $('ck-tb').innerHTML=`<table><thead>${head}</thead><tbody>`+
   rows.slice(hal*CK_HAL,(hal+1)*CK_HAL).map(x=>`<tr><td class="l">${esc(x.a.md)}</td><td class="l">${esc(x.a.k)}</td><td class="l">${esc(x.a.n)}</td><td class="l">${esc(x.st)}</td><td class="l">${esc(x.se)}</td>${sel(x)}</tr>`).join('')+
   (rows.length?'':`<tr><td class="l na" colspan="${ncol}">Tidak ada AHASS yang cocok.</td></tr>`)+'</tbody></table>';
+ freeze($('ck-tb'),3);
  const nh=Math.ceil(rows.length/CK_HAL);
  $('ck-hal').innerHTML=nh>1?`<button type="button" data-ck-hal="${hal-1}"${hal?'':' disabled'}>‹ Sebelumnya</button><span>Halaman ${hal+1} dari ${nh}</span><button type="button" data-ck-hal="${hal+1}"${hal<nh-1?'':' disabled'}>Berikutnya ›</button>`:'';
 }
@@ -909,6 +911,11 @@ function piData(){
    fix=[['Nama SE',r=>r.se],['Main Dealer',r=>r.md],['Jml AHASS',r=>r.nA,'c'],['H123',r=>r.h123,'c'],['H23',r=>r.h23,'c'],['Overall Score',r=>r.tot,'s',1]]}
  }
  return {lv,mds,ses,kol,fix,rows}}
+/* freeze panes: n kolom pertama tetap terlihat saat tabel digeser ke kanan */
+function freeze(box,n){const go=()=>{const t=box.querySelector('table');if(!t||!t.tHead)return;const hr=t.tHead.rows[0],L=[];let x=0;
+ for(let j=0;j<n&&j<hr.cells.length;j++){L.push(x);x+=hr.cells[j].getBoundingClientRect().width}if(!x)return;
+ for(const tr of t.rows){if(tr.parentNode===t.tHead&&tr!==hr)continue;for(let j=0;j<L.length;j++){const c=tr.cells[j];if(!c||c.colSpan>1)break;c.classList.add('frz');c.style.left=L[j]+'px';c.classList.toggle('frz-e',j===L.length-1)}}};
+ go();requestAnimationFrame(go)}
 function vPenilaian(){
  const {lv,mds,ses,kol,fix,rows}=piData();
  $('pi-lv').value=lv;$('pi-cari-l').hidden=lv!=='ahass';$('pi-se-l').hidden=false;
@@ -928,6 +935,7 @@ function vPenilaian(){
   (rows.length?'':`<tr><td class="l na" colspan="99">Tidak ada data.</td></tr>`)+'</tbody></table>';
  const nh=lv==='ahass'?Math.ceil(rows.length/PI_HAL):1;
  $('pi-hal').innerHTML=nh>1?`<button type="button" data-pi-hal="${hal-1}"${hal?'':' disabled'}>‹ Sebelumnya</button><span>Halaman ${hal+1} dari ${nh}</span><button type="button" data-pi-hal="${hal+1}"${hal<nh-1?'':' disabled'}>Berikutnya ›</button>`:'';
+ freeze($('pi-tb'),3);
  $('pi-ket').innerHTML=lv==='ahass'?`Per AHASS: data tiap AHASS (kuartal lalu dan kuartal ini) dan status memenuhi kriteria, untuk pengecekan data. Score hanya ditampilkan di tampilan Per SE. Warna %Ach: hijau ≥ 100%, kuning 90% s.d. &lt; 100%, merah &lt; 90%.`:`Jumlah AHASS = rata-rata per bulan. Growth = kuartal ini ÷ kuartal lalu − 1 (Pit/Mek: bulan ke-3 ÷ bulan ke-2). Score growth-porsi = 30% × nilai growth + 70% × nilai porsi.${lv==='md'?' Kolom jumlah = total SE di MD; Score = rata-rata skor SE.':''} Warna %Ach: hijau ≥ 100%, kuning 90% s.d. &lt; 100%, merah &lt; 90%.`;
 }
 /* keterangan rumus saat header diklik */
