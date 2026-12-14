@@ -28,7 +28,7 @@ def halaman(target):
     rep('<a data-tab="profil">Profil SE</a>','<a data-tab="profil">Profil SE</a><a data-tab="pemakaian" id="nav-pakai" hidden>Pemakaian</a>')
     rep(' <section class="tab" id="t-aturan">',' <section class="tab" id="t-pemakaian"><div id="pk"></div></section>\n <section class="tab" id="t-aturan">')
     rep('<body>\n','<body>\n'+baca('akses','akses.html'))
-    rep("`Google Sheet · ${SUMBER.waktu}`","`Spreadsheet · ${SUMBER.waktu}`")
+    if "`Google Sheet · ${SUMBER.waktu}`" in html: rep("`Google Sheet · ${SUMBER.waktu}`","`Spreadsheet · ${SUMBER.waktu}`")
     nama='server' if target=='vercel' else 'Apps Script'
     rep("else t.push(`<p>• Data langsung dari Google Sheet, dimuat","else t.push(`<p>• Data langsung dari spreadsheet (dibaca "+nama+"), dimuat")
     html=html.replace('"Sumber: Google Sheet \\"Data Penilaian TSSC SR\\" — ','"Sumber: spreadsheet \\"Data Penilaian TSSC SR\\" (dibaca '+nama+') — ')

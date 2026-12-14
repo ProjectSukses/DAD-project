@@ -9,16 +9,16 @@
 /* Layout: sticky filter bar + tabs, then summary-first panels */
 :root{color-scheme:light;
  --bg:#ffffff;--panel:#faf9f5;--ink:#141413;--muted:#66655f;--line:#e1dfd8;--accent:#2a78d6;--grey:#a5a39c;
- --s1:#2a78d6;--brand:#3c6e8f;--s2:#e8722c;--good:#2e8b57;--warn:#d99a00;--bad:#d03b3b;
+ --s1:#2a78d6;--brand:#3c6e8f;--s2:#e8722c;--nas:#6b6a64;--teal:#159a94;--good:#2e8b57;--warn:#d99a00;--bad:#d03b3b;
  --good-bg:#d5e8dd;--warn-bg:#f7e9c0;--bad-bg:#f6d6d6;--dummy:#efede7;
  --disp:'Source Serif 4',Georgia,serif;--body:'Source Sans 3',system-ui,sans-serif}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
  --bg:#1f1e1d;--panel:#282725;--ink:#eeece6;--muted:#aaa89f;--line:#444340;--accent:#5b9be6;--grey:#85837c;
- --s1:#4a90e2;--brand:#4f7f9e;--s2:#e8722c;--good:#4aae77;--warn:#e0a81c;--bad:#e56060;
+ --s1:#4a90e2;--brand:#4f7f9e;--s2:#e8722c;--nas:#b3b1a9;--teal:#3dbdb6;--good:#4aae77;--warn:#e0a81c;--bad:#e56060;
  --good-bg:#24432f;--warn-bg:#4a3b12;--bad-bg:#4d2626;--dummy:#353431}}
 :root[data-theme="dark"]{color-scheme:dark;
  --bg:#1f1e1d;--panel:#282725;--ink:#eeece6;--muted:#aaa89f;--line:#444340;--accent:#5b9be6;--grey:#85837c;
- --s1:#4a90e2;--brand:#4f7f9e;--s2:#e8722c;--good:#4aae77;--warn:#e0a81c;--bad:#e56060;
+ --s1:#4a90e2;--brand:#4f7f9e;--s2:#e8722c;--nas:#b3b1a9;--teal:#3dbdb6;--good:#4aae77;--warn:#e0a81c;--bad:#e56060;
  --good-bg:#24432f;--warn-bg:#4a3b12;--bad-bg:#4d2626;--dummy:#353431}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--body);font-variant-numeric:tabular-nums}
@@ -55,7 +55,7 @@ section.tab{display:none}section.tab.on{display:grid;gap:14px;margin-top:14px}
 table{border-collapse:collapse;width:100%;font-size:13.5px}
 th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
 th{font-size:12px;color:var(--muted);vertical-align:bottom}
-#tb-prio th,#tb-apr th,#tb-rank th,#tb-md th,.rreg th{color:var(--ink);font-weight:700;font-size:12.5px}
+#tb-prio th,#tb-apr th,#tb-rank th,#pm-se th,#tb-md th,.rreg th{color:var(--ink);font-weight:700;font-size:12.5px}
 :is(#tb-prio,#tb-apr) :is(th,td):nth-child(n+3):nth-child(-n+7){text-align:center}
 #tb-md :is(th,td):nth-child(n+3):nth-child(-n+9){text-align:center}
 th.l,td.l{text-align:left}
@@ -82,13 +82,23 @@ td.pilih,th.pilih{box-shadow:inset 0 -3px 0 var(--accent)}
 tr.grup td{font-weight:700;border-top:2px solid var(--line);background:var(--dummy)}
 .badge{display:inline-block;border:1px solid var(--warn);background:var(--warn-bg);border-radius:6px;padding:2px 8px;font-size:12.5px}
 .es-sec{min-width:0}.es-sec>.sub{margin:2px 0 8px}
-.box{border:1px solid var(--line);border-radius:8px;overflow:auto}.box.tall{max-height:540px}
+.box{border:1px solid var(--line);border-radius:8px;overflow:auto}
+.ck-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;margin:8px 0}.ck-bar label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--muted)}.ck-bar select,.ck-bar input[type=search]{font:inherit;font-size:13.5px;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-width:220px}
+.ck-bar label[hidden]{display:none}.ck-bar label.ck-cb{flex-direction:row;align-items:center;gap:6px;font-weight:600;color:var(--ink);font-size:13px;padding-bottom:8px}.ck-btn{font:inherit;font-size:13px;font-weight:700;padding:7px 12px;border:1px solid var(--brand);border-radius:6px;background:var(--bg);color:var(--brand);cursor:pointer}
+#ck-tb thead th{position:sticky;top:0;background:var(--panel);z-index:1}
+#pi-tb td.skc{text-align:center}#pi-tb .skd{display:flex;gap:6px;justify-content:center;margin-top:3px;font-weight:400}#pi-tb .skd span{display:flex;flex-direction:column;align-items:center;line-height:1.15}#pi-tb .skd b{font-size:11px;font-weight:600}#pi-tb .skd i{font-style:normal;font-size:9.5px;color:var(--muted,#6b7280);white-space:nowrap}
+#pi-tb th.pih{cursor:pointer}#pi-tb th.pih:hover{text-decoration:underline}#pi-tb .ii{font-weight:600;color:var(--accent)}
+#pi-tb thead th{position:sticky;top:0;background:var(--panel);z-index:1;color:var(--ink);font-weight:700;font-size:12px;white-space:normal;min-width:62px;text-align:center}#pi-tb thead tr+tr th{top:46px}#pi-tb th.l{text-align:left}#pi-tb th.pig{background:color-mix(in srgb,var(--brand) 14%,var(--panel));border-left:2px solid var(--line)}#pi-tb th.pis{background:var(--warn-bg)}#pi-tb th.g{border-left:2px solid var(--line)}#pi-tb td{font-size:13px}#pi-tb th[data-pi-i]{cursor:pointer}#pi-tb th[data-pi-i]:hover{text-decoration:underline;color:var(--brand)}#pi-tb th .ii{font-size:11px;color:var(--brand);margin-left:3px}
+.pi-pop{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:6vh 14px;overflow:auto}.pi-pop[hidden]{display:none}.pi-pop-in{position:relative;background:var(--bg);color:var(--ink);border-radius:12px;max-width:680px;width:100%;padding:18px 20px;box-shadow:0 10px 40px rgba(0,0,0,.25);font-size:14px;line-height:1.5}.pi-pop-in h3{margin:0 30px 4px 0}.pi-pop-in h4{margin:14px 0 4px;font-size:13.5px}.pi-pop-in ul{margin:4px 0;padding-left:20px}.pi-pop-in li.on{background:var(--warn-bg);border-radius:4px}.pi-pop-in table{width:auto;font-size:13px;margin:4px 0}.pi-pop-in td,.pi-pop-in th{padding:3px 10px;text-align:right}.pi-pop-in .f{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--dummy);padding:2px 6px;border-radius:4px}.pi-x{position:absolute;top:8px;right:10px;border:0;background:none;font-size:24px;cursor:pointer;color:var(--muted)}#pi-tb td.l{text-align:left}
+.ck-hal{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:8px;font-size:13px}.ck-hal button{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}.ck-hal button:disabled{opacity:.4;cursor:default}.box.tall{max-height:540px}
 .box th,.box td{white-space:nowrap}.box td.w{white-space:normal;min-width:220px;text-align:left}
 tr.on td{box-shadow:inset 0 2px 0 var(--ink),inset 0 -2px 0 var(--ink)}
 .heat th:first-child,.heat td:first-child{position:sticky;left:0;background:var(--bg);z-index:1;text-align:left}
 .ah-btn{all:unset;display:block;margin-top:2px;cursor:pointer;color:var(--brand);font-weight:600;font-size:12px}
 #tb-heat :is(th,td):not(:first-child){text-align:center}
 .rreg :is(th,td):not(.l){text-align:center}
+.rr-cfg{margin-bottom:10px}.rr-cfg-h{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:8px;font-size:13.5px}.rr-cfg-h .na{font-size:12.5px}.rr-slots{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}.rr-slot{display:flex;align-items:center;gap:6px}.rr-slot select{padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600}.rr-slot input{width:70px;font-weight:700;border:2px solid var(--brand);border-radius:8px;padding:5px 8px}.rr-slot input:disabled{opacity:.45;border-color:var(--line)}.rr-tot{font-size:13px;font-weight:700}.rr-tot.ok{color:#1a7f37}.rr-tot.no{color:#b42318}.rr-reset{font-size:12.5px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.rreg .rr-w{color:var(--muted)}
 .rr-hd{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 16px;margin-bottom:8px}.rr-hd h3{margin:0 auto 0 0}.rr-q{flex-direction:row;align-items:center;gap:8px;color:var(--ink);font-size:13px}.rr-q input{width:80px;font-weight:700;border:2px solid var(--brand);border-radius:8px;padding:5px 8px}.rr-note{font-size:12.5px;color:var(--brand);font-weight:600}
 .rreg tr.lolos td:not(.good):not(.warn):not(.bad){background:color-mix(in srgb,var(--brand) 16%,var(--bg))}.rreg tr.lolos td:first-child{box-shadow:inset 4px 0 0 var(--brand)}.rr-ok{color:var(--brand);font-weight:800}
 #tb-bobot :is(th,td):not(.l){text-align:center}
@@ -140,11 +150,11 @@ td.y{color:var(--good);font-weight:700;text-align:center}td.n{color:var(--bad);t
 .chipq{display:inline-block;border-radius:4px;padding:1px 8px;font-weight:700;font-size:12px;white-space:nowrap;color:#fff}
 .filters-note{color:var(--muted);font-size:12.5px;margin:0}
 td.na-q{color:var(--muted);text-align:center}
-.s1bg{background:var(--s1)}.goodbg{background:var(--good)}.warnbg{background:var(--warn);color:#141413}.badbg{background:var(--bad)}
+.s1bg{background:var(--s1)}.tealbg{background:var(--teal)}.goodbg{background:var(--good)}.warnbg{background:var(--warn);color:#141413}.badbg{background:var(--bad)}
 .tag{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:0 6px;border:1px solid var(--line);color:var(--muted);margin-left:4px}
 html{overflow-y:scroll}
 nav a{cursor:pointer;-webkit-tap-highlight-color:transparent}
-.hdr-r{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.sumber{font-size:12px;color:var(--muted)}.sumber.cad{color:#b45309;font-weight:600}
+.bar-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}.nav-row{display:flex;align-items:flex-end;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}.nav-row nav{min-width:0}.nav-row .sumber{width:280px;box-sizing:border-box;padding:0 2px!important;font-size:13px;gap:2px 6px;line-height:1.25}.nav-row .sumber .cad-t{font-size:12px}.bar-row{align-items:stretch;margin:12px 0}.bar-row>.bar{margin:0}.bar-row>.hdr-r{justify-content:stretch}.hdr-links{flex:1;justify-content:space-between;gap:4px!important}.hdr-links .infolink{padding:3px 10px;font-size:12.5px;border-style:solid;background:color-mix(in srgb,var(--brand) 6%,transparent);display:flex;align-items:center;flex:1}.hdr-links .infolink:hover{border-color:var(--brand);color:var(--brand)}@media(max-width:1180px){.nav-row .sumber{width:auto}.bar-row>.hdr-r{width:100%}.hdr-links{flex-direction:row!important;flex-wrap:wrap;justify-content:flex-start!important;gap:6px!important}.hdr-links .infolink{flex:0 1 auto}}.hdr-r{display:flex;flex-direction:column;align-items:stretch;gap:6px;width:280px}.hdr-r .sumber{padding:0 0 2px}@media(max-width:640px){.bar-row{flex-direction:column;align-items:stretch}.hdr-r{width:auto}}.hdr-links{display:flex;flex-direction:column;align-items:stretch;gap:6px}.hdr-links .infolink{text-align:left}.sumber{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);padding:6px 0;line-height:1.2}.sumber b{font-weight:800;color:var(--ink)}.sumber .ico{font-size:15px}.sumber.cad{color:#b45309}.sumber{flex-wrap:wrap}.sumber .cad-t{font-weight:700;color:#b45309;flex-basis:100%;font-size:13px}
 /* ===== Versi Apps Script: login & tab Pemakaian ===== */
 body.terkunci{overflow:hidden}
 .login[hidden],#lg-form[hidden],#lg-keluar[hidden],.akun[hidden]{display:none}
@@ -222,16 +232,19 @@ window.__RPC=function(fn,a){return fetch('/api/rpc',{method:'POST',headers:{'con
 </div>
 <div class="wrap">
  <header>
-  <div class="hdr"><h1>Mapping Performance SE Main Dealer</h1><span class="hdr-r"><span id="akun" class="akun" hidden><span id="akun-n"></span><button type="button" id="keluar">Keluar</button></span><span id="sumber" class="sumber">Memuat data…</span><a data-tab="aturan" class="infolink" href="#">ⓘ Data, Bobot &amp; Catatan Kelengkapan Data</a></span></div>
-  <nav id="nav">
-   <a data-tab="ringkasan">Executive Summary</a><a data-tab="mapping">Mapping SE</a><a data-tab="ranking">Ranking SE Nasional</a><a data-tab="rankreg">Ranking per Region</a><a data-tab="profil">Profil SE</a><a data-tab="pemakaian" id="nav-pakai" hidden>Pemakaian</a>
-  </nav>
+  <div class="hdr"><h1>Mapping Performance SE Main Dealer</h1></div>
+  <div class="nav-row"><nav id="nav">
+   <a data-tab="ringkasan">Executive Summary</a><a data-tab="mapping">Mapping SE</a><a data-tab="ranking">Ranking SE Nasional</a><a data-tab="rankreg">Ranking per Region</a><a data-tab="profilmd">Profil MD</a><a data-tab="profil">Profil SE</a><a data-tab="pemakaian" id="nav-pakai" hidden>Pemakaian</a>
+  </nav><span id="sumber" class="sumber">Memuat data…</span></div>
+  <div class="bar-row">
   <div class="bar">
    <label for="f-reg">Region<select id="f-reg"></select></label>
    <label for="f-md">Main Dealer<select id="f-md"></select></label>
    <label for="f-th">Batas bawah overall score<select id="f-th"><option value="60">60</option><option value="65">65</option><option value="70" selected>70</option><option value="75">75</option></select></label>
    <label for="f-q">Kuartal<select id="f-q"></select></label>
    <p class="filters-note" id="f-note"></p>
+  </div>
+  <span class="hdr-r"><span id="akun" class="akun" hidden><span id="akun-n"></span><button type="button" id="keluar">Keluar</button></span><span class="hdr-links"><a data-tab="aturan" class="infolink" href="#">ⓘ Data, Bobot &amp; Catatan Kelengkapan Data</a><a data-tab="checker" class="infolink" href="#">☑ Checker data per AHASS</a><a data-tab="penilaian" class="infolink" href="#">📋 Penilaian per Item</a></span></span>
   </div>
  </header>
  <div class="banner" id="galat" hidden></div>
@@ -251,7 +264,7 @@ window.__RPC=function(fn,a){return fetch('/api/rpc',{method:'POST',headers:{'con
 
  <section class="tab" id="t-mapping">
   <div class="es-sec"><h2 id="peta-h">Mapping SE (Growth vs Skor Q3'26)</h2>
-   <div class="legend"><span><i class="sw" style="background:var(--good)"></i>Unggul: pertahankan</span><span><i class="sw" style="background:var(--s1)"></i>Membaik: dorong terus</span><span><i class="sw" style="background:var(--warn)"></i>Waspada: cegah turun</span><span><i class="sw" style="background:var(--bad)"></i>Prioritas: dampingi</span></div>
+   <div class="legend"><span><i class="sw" style="background:var(--good)"></i>Unggul: pertahankan</span><span><i class="sw" style="background:var(--teal)"></i>Membaik: dorong terus</span><span><i class="sw" style="background:var(--warn)"></i>Waspada: cegah turun</span><span><i class="sw" style="background:var(--bad)"></i>Prioritas: dampingi</span></div>
    <div class="panel"><div class="chart" id="c-peta"></div></div></div>
   <div class="tiles" id="tiles-kuadran"></div>
   <div class="es-sec"><h2 style="font-weight:800;font-size:19px">SE Perlu Pendampingan</h2><p class="sub">SE kuadran Prioritas, diurutkan dari skor terendah.</p><div id="tb-prio"></div></div>
@@ -264,11 +277,22 @@ window.__RPC=function(fn,a){return fetch('/api/rpc',{method:'POST',headers:{'con
   <div class="es-sec"><h2>Ranking SE per Region</h2><p class="sub" id="rankreg-sub"></p><div id="tb-rankreg"></div></div>
  </section>
  <section class="tab" id="t-ranking">
-  <div class="es-sec"><h2>Ranking SE Nasional</h2><p class="sub" id="rank-sub"></p>
-   <div class="bar"><label for="f-cari">Cari SE<input id="f-cari" type="search" placeholder="Ketik nama SE"></label></div>
+  <div class="es-sec"><h2>Ranking SE Nasional</h2><p class="sub" id="rank-sub"></p><div id="rank-cfg"></div>
+   <div class="bar"><span id="rank-kq" style="display:contents"></span><label for="f-cari">Cari SE<input id="f-cari" type="search" placeholder="Ketik nama SE"></label></div>
    <div class="box tall" id="tb-rank"></div></div>
  </section>
 
+ <section class="tab" id="t-profilmd">
+  <div class="es-sec"><h2 id="pm-judul"></h2><p id="pm-teks"></p>
+   <div class="bar"><label for="pm-md">Pilih MD<select id="pm-md"></select></label></div>
+   <div class="two"><div class="panel"><h3 id="pm-rad-h"></h3><div class="legend" id="leg-pm"></div><div class="chart" id="c-pm"></div></div>
+    <div class="panel"><h3 id="pm-radi-h"></h3><div class="legend" id="leg-pmi"></div><div class="chart" id="c-pmi"></div></div></div>
+   <div class="panel" style="margin-top:14px"><h3 id="pm-kat-h"></h3><p class="sub" id="pm-kat-sub"></p><div id="pm-kat"></div></div>
+   <div class="panel" style="margin-top:14px"><h3 id="pm-se-h">Ranking SE di MD ini</h3><p class="sub" style="font-size:13px" id="pm-se-sub">Klik nama SE untuk membuka Profil SE.</p><div class="box tall" id="pm-se"></div></div>
+   <div class="panel" style="margin-top:14px"><h3>Rincian item</h3><p class="sub" style="font-size:13px">Skor MD = rata-rata skor SE di MD tersebut. Kolom terakhir menunjukkan SE dengan skor terendah pada item itu.</p><div class="box" id="pm-item"></div></div>
+   <div class="panel" style="margin-top:14px"><h3>Rekomendasi pendampingan &amp; apresiasi</h3><p class="sub" style="font-size:13px">Disusun otomatis dari skor item MD (kuartal terpilih), perubahan dari kuartal sebelumnya, dan gap terhadap rata-rata nasional.</p><div class="rek" id="pm-rek"></div></div>
+  </div>
+ </section>
  <section class="tab" id="t-profil">
   <div class="es-sec" id="es-profil"><h2 id="es-judul"></h2><p id="es-teks"></p>
    <div class="bar"><label for="es-se">Pilih SE<select id="es-se"></select></label></div>
@@ -280,6 +304,26 @@ window.__RPC=function(fn,a){return fetch('/api/rpc',{method:'POST',headers:{'con
   </div>
  </section>
 
+ <section class="tab" id="t-penilaian">
+  <div class="panel"><h2 id="pi-h">Penilaian per Item</h2>
+   <p class="sub" id="pi-sub"></p>
+   <div class="ck-bar"><label>Tampilan<select id="pi-lv"><option value="se">Per SE</option><option value="ahass">Per AHASS</option></select></label><label>Main Dealer<select id="pi-md"></select></label><label id="pi-se-l">SE<select id="pi-se"></select></label><label id="pi-cari-l">AHASS<input id="pi-cari" type="search" placeholder="Cari No / nama AHASS"></label><button type="button" id="pi-csv" class="ck-btn">Unduh CSV</button></div>
+   <p class="sub" id="pi-info" style="font-size:13px;margin:6px 0"></p>
+   <div class="box tall" id="pi-tb"></div>
+   <div class="ck-hal" id="pi-hal"></div>
+   <p class="sub" style="font-size:12.5px;margin-top:8px" id="pi-ket"></p>
+  </div>
+  <div class="pi-pop" id="pi-pop" hidden role="dialog" aria-modal="true" aria-labelledby="pi-pop-h"><div class="pi-pop-in"><button type="button" class="pi-x" id="pi-x" aria-label="Tutup">×</button><div id="pi-pop-isi"></div></div></div>
+ </section>
+ <section class="tab" id="t-checker">
+  <div class="panel" id="ck-panel"><h2 id="ck-h">Checker data per AHASS</h2>
+   <p class="sub" id="ck-sub"></p>
+   <div class="ck-bar"><label>Indikator<select id="ck-k"></select></label><label>Main Dealer<select id="ck-md"></select></label><label>SE<select id="ck-se"></select></label><label>AHASS<input id="ck-cari" type="search" placeholder="Cari No / nama AHASS"></label><label class="ck-cb"><input type="checkbox" id="ck-kosong"> Hanya baris dengan sel kosong</label><button type="button" id="ck-csv" class="ck-btn">Unduh CSV</button></div>
+   <p class="sub" id="ck-info" style="font-size:13px;margin:6px 0"></p>
+   <div class="box tall" id="ck-tb"></div>
+   <div class="ck-hal" id="ck-hal"></div>
+  </div>
+ </section>
  <section class="tab" id="t-pemakaian"><div id="pk"></div></section>
  <section class="tab" id="t-aturan">
   <div class="panel"><h2>Catatan Kelengkapan Data</h2><div class="banner" id="banner"></div></div>
@@ -301,7 +345,7 @@ const AV=[1,1,1,1,1,1]; /* semua kategori dihitung (sesuai TOTAL SKOR Rekap_SE) 
 const ITEMS=[
  ['UE Total','UE',20,0,'%Ach UE Total: Σ aktual ÷ Σ plan UE kuartal','≥103% = 103; ≥100% = 100; ≥95% = 95; ≥85% = 85; ≥75% = 75; lainnya 50'],
  ['Cluster Ach AHASS','Cluster',5,0,'%Gr #AHASS dengan UE ≥ 100% plan, kuartal ini dibanding kuartal lalu','30% nilai pertumbuhan jumlah AHASS + 70% nilai porsi AHASS (porsi <50% = 25; <75% = 50; <100% = 75; 100% = 100)'],
- ['Akurasi NMS','NMS',10,0,'Rata-rata per bulan |1 − Σ UE Sistem (NMS) ÷ Σ UE aktual| AHASS SE, bulan ke-1 sampai ke-3; AHASS yang dikecualikan tidak ikut','<2% = 100; <5% = 75; <10% = 50; lainnya 25. Bulan tanpa data tidak ikut rata-rata'],
+ ['Akurasi NMS','NMS',10,0,'|100% − Σ UE Sistem (NMS) 3 bulan ÷ Σ UE aktual 3 bulan| dari AHASS SE; AHASS yang dikecualikan tidak ikut','<2% = 100; <5% = 75; <10% = 50; lainnya 25'],
  ['UE KPB','KPB',5,0,'Σ aktual ÷ Σ plan UE KPB','Tier sama dengan UE Total'],
  ['Revenue Part','Part',5,1,'Σ aktual ÷ Σ plan revenue part','Tier sama dengan UE Total'],
  ['Revenue Oli','Oli',5,1,'Σ aktual ÷ Σ plan revenue oli','Tier sama dengan UE Total'],
@@ -313,7 +357,7 @@ const ITEMS=[
  ['Mech Trained','Training',3,2,'%Untrained dan TTL 2&3 ≥ 50% dari total mekanik','Per AHASS: 50% skor mekanik belum training + 50% skor porsi TTL 2+3'],
  ['GMB','GMB',6,2,'%AHASS dengan rating Google My Business ≥ 4,4','Skor = % AHASS yang memenuhi × 100'],
  ['Bedah AHASS','Bedah',6,2,'%AHASS yang melakukan aktivitas pengecatan atau pembersihan tampak depan; sumber Motion','Skor = rata-rata 3 bulan dari % AHASS yang melakukan bedah × 100']];
-const S={kuota:(()=>{try{return JSON.parse(localStorage.getItem('dad-kuota')||'{}')}catch(x){return {}}})(),reg:'',md:'',th:70,q:'',tab:'ringkasan',esSe:null,cari:''};
+const S={kuota:(()=>{try{return JSON.parse(localStorage.getItem('dad-kuota')||'{}')}catch(x){return {}}})(),rrq:(()=>{try{const v=JSON.parse(localStorage.getItem('dad-rrq')||'null');return Array.isArray(v)?v:null}catch(x){return null}})(),reg:'',md:'',th:70,q:'',tab:'ringkasan',esSe:null,cari:'',pi:{lv:'se',md:'',se:'',cari:'',hal:0,gmd:null},ck:{k:'preview',cari:'',md:'',se:'',gmd:null,kosong:false,hal:0}};
 const nf=(v,d=0)=>v==null?'—':v.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
 const f1=v=>nf(v,1);
 const sg=v=>{if(v==null)return '—';const t=f1(Math.round(v*10)/10||0);return (Math.round(v*10)>0?'+':'')+t.replace('-','−')};
@@ -344,7 +388,7 @@ function siapkan(){
  QN=S.q;const p=qSebelum(QN);QP=D.q.indexOf(p)>=0?p:null;const YQ=D.qth?D.qth[QN]:0;pakaiTahun(YQ);
  NBLN=D.bln;BLN=[];for(let i=0;i<NBLN;i++)BLN.push(i);
  L=[];D.se.forEach((s,i)=>{const c=s.d[QN];if(!c)return;const b=QP?s.d[QP]:null,s3=prov(c.cat,c.th),s2=b?prov(b.cat,b.th):null;
-  L.push({a:i,se:s.n,md:c.md,mdn:D.md[c.md],reg:s.reg,n:c.a,h123:c.h123,h23:c.h23,s3,s2,y:s3!=null&&s2!=null?s3-s2:null,c3:c.cat,c2:katKe(b,YQ),pindah:c.pindah,i3:c.it,i2:b?b.it:null,ach:c.ach,r3:c.raw,r2:b?b.raw:null})});
+  L.push({a:i,se:s.n,md:c.md,mdn:D.md[c.md],reg:s.reg,n:c.a,h123:c.h123,h23:c.h23,s3,s2,y:s3!=null&&s2!=null?s3-s2:null,c3:c.cat,c2:katKe(b,YQ),pindah:c.pindah,i3:c.it,i2:b?b.it:null,ach:c.ach,r3:c.raw,r2:b?b.raw:null,det:c.det||null})});
  K=L.filter(r=>r.s3!=null&&(S.reg===''||r.reg===+S.reg));
  KA=L.filter(r=>S.reg===''||r.reg===+S.reg); /* rata-rata item: semua SE yang punya skor item (sama seperti AVERAGE kolom skor di Rekap_SE) */
 }
@@ -370,7 +414,7 @@ const AKSI=[
  'Jadwalkan pengecatan/pembersihan tampak depan AHASS dan pastikan aktivitasnya tercatat di Motion.'];
 const kItem=s=>s==null?'na':s>=89.95?'good':s>=59.95?'warn':'bad';
 const kAch=v=>v==null?'na':r1(v)>=100?'good':r1(v)>=95?'warn':'bad';
-const WQ={Unggul:'good',Membaik:'s1',Waspada:'warn',Prioritas:'bad'};
+const WQ={Unggul:'good',Membaik:'teal',Waspada:'warn',Prioritas:'bad'};
 const delta=d=>d==null?'<span class="na">—</span>':`<span class="${d>=.05?'up':d<=-.05?'down':''}">${d>=.05?'▲ ':d<=-.05?'▼ ':''}${sg(d)}</span>`;
 const tile=(a,b,c,txt)=>`<div class="tile"><small>${a}</small><b class="${txt?'txt':''}">${b}</b><span>${c}</span></div>`;
 const ITEM_RAW={1:'cl',6:'sa',7:'pit',8:'mek',9:'icpd',10:'lcr'};
@@ -551,7 +595,7 @@ function vMapping(){
  $('apr-sub').textContent=`Hingga 5 SE dengan kenaikan skor terbesar dibanding ${qp()}.`;
  const cnt=k=>lingkup.filter(r=>r.q===k).length;
  if(!QP){$('tiles-kuadran').innerHTML='';const t=`<p>Butuh kuartal pembanding (${esc(qSebelum(QN))}), yang belum bisa dihitung.</p>`;$('tb-prio').innerHTML=t;$('tb-apr').innerHTML=t}
- else $('tiles-kuadran').innerHTML=[['Unggul','good',`Overall Score ≥ ${S.th} dan naik`],['Membaik','s1',`Overall Score < ${S.th} tetapi naik`],['Waspada','warn',`Overall Score ≥ ${S.th} tetapi turun`],['Prioritas','bad',`Overall Score < ${S.th} dan turun`]].map(([k,c,t])=>`<div class="tile" style="border-color:color-mix(in srgb,var(--${c}) 45%,var(--bg))"><small style="background:color-mix(in srgb,var(--${c}) 22%,var(--bg));color:color-mix(in srgb,var(--${c}) 75%,var(--ink));border-bottom:1px solid color-mix(in srgb,var(--${c}) 35%,var(--bg))">${k}</small><b style="color:var(--${c})">${cnt(k)}<span style="font-size:16px;font-weight:600;margin-left:5px;color:var(--muted)">SE</span></b><span>${t}</span></div>`).join('');
+ else $('tiles-kuadran').innerHTML=[['Unggul','good',`Overall Score ≥ ${S.th} dan naik`],['Membaik','teal',`Overall Score < ${S.th} tetapi naik`],['Waspada','warn',`Overall Score ≥ ${S.th} tetapi turun`],['Prioritas','bad',`Overall Score < ${S.th} dan turun`]].map(([k,c,t])=>`<div class="tile" style="border-color:color-mix(in srgb,var(--${c}) 45%,var(--bg))"><small style="background:color-mix(in srgb,var(--${c}) 22%,var(--bg));color:color-mix(in srgb,var(--${c}) 75%,var(--ink));border-bottom:1px solid color-mix(in srgb,var(--${c}) 35%,var(--bg))">${k}</small><b style="color:var(--${c})">${cnt(k)}<span style="font-size:16px;font-weight:600;margin-left:5px;color:var(--muted)">SE</span></b><span>${t}</span></div>`).join('');
  const nm=r=>`<button type="button" class="pick" data-es="${r.a}">${esc(r.se)}</button>`;
  const daftar=(head,rows,kosong)=>rows.length?`<div class="box tall"><table><thead><tr>${head.map((h,i)=>`<th class="${i===0||i===head.length-1?'l':''}">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr class="klik" data-es="${r.a}">${r.c}</tr>`).join('')}</tbody></table></div>`:`<p>${kosong}</p>`;
  if(QP)$('tb-prio').innerHTML=daftar(['SE','MD',`Skor ${QN}`,`Skor ${QP}`,'Growth',`Pencapaian UE ${QN}`,'AHASS yang Dibina','2 Kategori Penggerak Growth Minus'],pr.map(r=>({a:r.a,c:`<td class="l">${nm(r)}</td><td>${esc(r.mdn)}</td><td class="${kelas(r.s3)}">${f1(r.s3)}</td><td>${f1(r.s2)}</td><td>${delta(r.y)}</td><td>${pct(r.r3.ue[2])}</td><td>${nA(r.n)}</td><td class="w">${turunItem(r)}</td>`})),'Tidak ada SE di kuadran Prioritas untuk pilihan ini.');
@@ -572,22 +616,60 @@ function vMapping(){
 }
 
 /* ---------- Ranking ---------- */
+/* pengaturan kuartal yang dinilai (maks 3, bobot bisa diatur) */
+function rrCfg(){const raw=(S.rrq||[]).filter(o=>o&&D.q.indexOf(o.q)>=0);const seen={};const l=raw.filter(o=>seen[o.q]?false:(seen[o.q]=1)).slice(0,3).sort((u,v)=>D.q.indexOf(u.q)-D.q.indexOf(v.q));return l.length?l:[{q:QN,w:100}]}
+function rrPanel(cfg){const slot=j=>{const o=cfg[j]||{q:'',w:''};return `<span class="rr-slot"><select data-rrq="${j}" aria-label="Kuartal ${j+1}"><option value="">${j?'— tidak dipakai —':'— pilih —'}</option>${D.q.map(q=>`<option value="${q}"${o.q===q?' selected':''}>${q}</option>`).join('')}</select><input type="number" min="0" max="100" step="1" data-rrw="${j}" value="${o.q?o.w:''}" placeholder="0" aria-label="Bobot kuartal ${j+1} (%)"${o.q?'':' disabled'}><b>%</b></span>`};
+ const tot=cfg.reduce((t,o)=>t+(+o.w||0),0);
+ return `<div class="panel rr-cfg"><div class="rr-cfg-h"><b>Kuartal yang dinilai</b><span class="na">pilih 1 sampai 3 kuartal dan bobot masing-masing; Nilai Akhir = Σ (skor kuartal × bobot)</span></div><div class="rr-slots">${[0,1,2].map(slot).join('')}<span class="rr-tot ${tot===100?'ok':'no'}">Total bobot ${nf(tot)}%${tot===100?' ✓':' (harus 100%)'}</span><button type="button" class="rr-reset" data-rrreset>Reset ke ${QN} saja</button></div></div>`}
+/* baris Nilai Akhir multi kuartal (dipakai Ranking Nasional & per Region) */
+function rrRows(cfg){return D.se.map((x,i)=>{const sk=cfg.map(o=>{const c=x.d[o.q];return c?prov(c.cat,c.th):null});const lengkap=sk.every(v=>v!=null);
+  const last=[...cfg].reverse().map(o=>x.d[o.q]).find(c=>c);if(!last)return null;
+  return {a:i,se:x.n,reg:x.reg,md:last.md,mdn:D.md[last.md],sk,lengkap,na:lengkap?cfg.reduce((t,o,j)=>t+sk[j]*(+o.w||0)/100,0):null}}).filter(r=>r&&r.sk.some(v=>v!=null))}
+const rrTh=cfg=>cfg.map(o=>`<th>Skor ${o.q}<br><span class="na" style="font-weight:600">sebelum bobot</span></th><th class="rr-w">Nilai ${o.q}<br><span class="na" style="font-weight:600">× ${nf(+o.w||0)}%</span></th>`).join('');
+const rrTd=(cfg,r)=>r.sk.map((v,j)=>`<td class="${v==null?'na':''}">${v==null?'—':f1(v)}</td><td class="rr-w${v==null?' na':''}">${v==null?'—':nf(v*(+cfg[j].w||0)/100,2)}</td>`).join('');
+/* nilai kategori SE pada kuartal pilihan (diselaraskan ke kategori kuartal aktif) */
+const katQ=(a,q)=>{const c=D.se[a]&&D.se[a].d[q];return c?katKe(c,D.qth?D.qth[QN]:0)||[]:[]};
 function vRankReg(){
+ const cfg=rrCfg(),multi=!(cfg.length===1&&cfg[0].q===QN);
  const all=L.filter(r=>r.s3!=null);all.forEach(r=>{if(r.q==null)r.q=kuadran(r)});
- const regs=[...new Set(all.map(r=>r.reg))].sort((a,b)=>a-b).filter(g=>S.reg===''||g===+S.reg);
+ const regs=[...new Set((multi?D.se.map(x=>x.reg):all.map(r=>r.reg)))].filter(g=>g!=null&&g!=='').sort((a,b)=>a-b).filter(g=>S.reg===''||g===+S.reg);
+ const bl=v=>v==null?-1e9:Math.round(v*10);
+ if(!multi){
  $('rankreg-sub').textContent=`Peringkat Overall Score ${QN} di dalam masing-masing region. Klik nama SE untuk membuka profilnya.`;
- $('tb-rankreg').innerHTML=regs.map(g=>{const l=all.filter(r=>r.reg===g).sort((u,v)=>v.s3-u.s3),bl=v=>Math.round(v*10);
+ $('tb-rankreg').innerHTML=rrPanel(cfg)+regs.map(g=>{const l=all.filter(r=>r.reg===g).sort((u,v)=>v.s3-u.s3);
   const q=Math.max(0,+S.kuota[g]||0);
   return `<div class="panel" style="margin-bottom:14px"><div class="rr-hd"><h3>Region ${g} <span class="na" style="font-weight:600">· ${l.length} SE · rata-rata ${f1(mean(l.map(r=>r.s3)))}</span></h3><label class="rr-q">Kuota lolos ke tahap berikutnya<input type="number" min="0" max="${l.length}" step="1" value="${q||''}" placeholder="0" data-kuota="${g}"></label>${q?`<span class="rr-note">${Math.min(q,l.length)} SE teratas disorot</span>`:''}</div><div class="box tall"><table class="rreg"><thead><tr><th>Rank</th><th class="l">SE</th><th class="l">MD</th><th>Skor ${QN}</th>${QP?`<th>Skor ${QP}</th><th>Growth</th>`:''}<th>Kuadran</th></tr></thead><tbody>`+
    l.map((r,ix)=>`<tr class="klik${S.md!==''&&r.md===+S.md?' on':''}${ix<q?' lolos':''}" data-es="${r.a}"><td>${ix<q?'<span class="rr-ok">✓</span> ':''}${1+l.filter(o=>bl(o.s3)>bl(r.s3)).length}</td><td class="l"><button type="button" class="pick" data-es="${r.a}">${esc(r.se)}</button></td><td class="l">${esc(r.mdn)}</td><td class="${kelas(r.s3)}"><b>${f1(r.s3)}</b></td>${QP?`<td>${f1(r.s2)}</td><td>${delta(r.y)}</td>`:''}<td><span class="chipq ${WQ[r.q]==='s1'?'s1bg':WQ[r.q]+'bg'}">${r.q||'—'}</span></td></tr>`).join('')+'</tbody></table></div></div>'}).join('');
+ return}
+ /* multi kuartal: Nilai Akhir = Σ skor kuartal × bobot ÷ 100; SE tanpa skor di salah satu kuartal dinilai tidak lengkap */
+ const tot=cfg.reduce((t,o)=>t+(+o.w||0),0);
+ const rows=rrRows(cfg);
+ $('rankreg-sub').textContent=`Peringkat Nilai Akhir dari ${cfg.length} kuartal (${cfg.map(o=>o.q+' '+nf(+o.w||0)+'%').join(' + ')}) di dalam masing-masing region. SE yang tidak punya skor di salah satu kuartal tidak diberi peringkat (ditaruh di bawah). Klik nama SE untuk membuka profilnya.`;
+ $('tb-rankreg').innerHTML=rrPanel(cfg)+regs.map(g=>{const l=rows.filter(r=>r.reg===g).sort((u,v)=>(v.na==null?-1e9:v.na)-(u.na==null?-1e9:u.na)||u.se.localeCompare(v.se));
+  const nl=l.filter(r=>r.na!=null).length,q=Math.min(Math.max(0,+S.kuota[g]||0),nl);
+  return `<div class="panel" style="margin-bottom:14px"><div class="rr-hd"><h3>Region ${g} <span class="na" style="font-weight:600">· ${nl} SE dinilai${l.length>nl?` · ${l.length-nl} tidak lengkap`:''} · rata-rata ${f1(mean(l.filter(r=>r.na!=null).map(r=>r.na)))}</span></h3><label class="rr-q">Kuota lolos ke tahap berikutnya<input type="number" min="0" max="${nl}" step="1" value="${+S.kuota[g]||''}" placeholder="0" data-kuota="${g}"></label>${q?`<span class="rr-note">${q} SE teratas disorot</span>`:''}</div><div class="box tall"><table class="rreg"><thead><tr><th>Rank</th><th class="l">SE</th><th class="l">MD</th>${rrTh(cfg)}<th>Nilai Akhir</th></tr></thead><tbody>`+
+   l.map((r,ix)=>`<tr class="klik${S.md!==''&&r.md===+S.md?' on':''}${ix<q?' lolos':''}" data-es="${r.a}"><td>${ix<q?'<span class="rr-ok">✓</span> ':''}${r.na==null?'—':1+l.filter(o=>bl(o.na)>bl(r.na)).length}</td><td class="l"><button type="button" class="pick" data-es="${r.a}">${esc(r.se)}</button></td><td class="l">${esc(r.mdn)}</td>${rrTd(cfg,r)}<td class="${r.na==null?'na':kelas(r.na)}"><b>${r.na==null?'tidak lengkap':f1(r.na)}</b></td></tr>`).join('')+'</tbody></table></div></div>'}).join('')+(tot!==100?`<p class="sub" style="color:#b42318">Total bobot ${nf(tot)}%, belum 100%; Nilai Akhir tetap dihitung Σ skor × bobot.</p>`:'');
 }
 function vRanking(){
  const kd=KAT.map((k,i)=>({k,i})).filter(o=>AV[o.i]);
- const q=S.cari.trim().toLowerCase();
+ const q=S.cari.trim().toLowerCase(),cfg=rrCfg(),multi=!(cfg.length===1&&cfg[0].q===QN);
+ if(!S.rkq||D.q.indexOf(S.rkq)<0)S.rkq=QN;const kq=S.rkq;
+ $('rank-cfg').innerHTML=rrPanel(cfg);$('rank-kq').innerHTML=`<label for="f-rkq">Nilai per kategori dari kuartal<select id="f-rkq">${D.q.map(x=>`<option value="${x}"${x===kq?' selected':''}>${x}</option>`).join('')}</select></label>`;
+ const kth=kd.map(o=>`<th>${o.k.n}<br><span class="na" style="font-weight:600">${kq}</span></th>`).join('');
+ const ktd=r=>{const c=kq===QN&&r.c3?r.c3:katQ(r.a,kq);return kd.map(x=>`<td class="${kItem(c[x.i])}">${c[x.i]==null?'—':f1(c[x.i])}</td>`).join('')};
+ if(!multi){
  const rows=dalam(K).filter(r=>!q||r.se.toLowerCase().includes(q)).sort((u,v)=>u.rn-v.rn||v.s3-u.s3);
  $('rank-sub').textContent=`${rows.length} SE ditampilkan. Skor sementara dari 5 kategori (tanpa Quality), skala 0 sampai 103.${K.length<L.length?` ${L.length-K.length} SE belum bisa dinilai karena ada kategori yang belum lengkap datanya.`:''}`;
- $('tb-rank').innerHTML=`<table><thead><tr><th>Rank</th><th class="l">SE</th><th class="l">MD</th><th>Rank di MD</th><th>AHASS</th><th>Skor ${QN}</th><th>Skor ${qp()}</th><th>Growth</th>${kd.map(o=>`<th>${o.k.n}</th>`).join('')}<th>Kuadran</th></tr></thead><tbody>`+
-  rows.map(r=>`<tr class="klik" data-es="${r.a}"><td>${r.rn}</td><td class="l"><button type="button" class="pick" data-es="${r.a}">${esc(r.se)}</button></td><td class="l">${esc(r.mdn)}</td><td>${r.rm}/${r.dm}</td><td>${nA(r.n)}</td><td class="${kelas(r.s3)}"><b>${f1(r.s3)}</b></td><td>${f1(r.s2)}</td><td>${delta(r.y)}</td>${kd.map(x=>`<td class="${kItem(r.c3[x.i])}">${f1(r.c3[x.i])}</td>`).join('')}<td><span class="chipq ${WQ[r.q]==='s1'?'s1bg':WQ[r.q]+'bg'}">${r.q||'—'}</span></td></tr>`).join('')+'</tbody></table>';
+ $('tb-rank').innerHTML=`<table><thead><tr><th>Rank</th><th class="l">SE</th><th class="l">MD</th><th>Rank di MD</th><th>AHASS</th><th>Skor ${QN}</th><th>Skor ${qp()}</th><th>Growth</th>${kth}<th>Kuadran</th></tr></thead><tbody>`+
+  rows.map(r=>`<tr class="klik" data-es="${r.a}"><td>${r.rn}</td><td class="l"><button type="button" class="pick" data-es="${r.a}">${esc(r.se)}</button></td><td class="l">${esc(r.mdn)}</td><td>${r.rm}/${r.dm}</td><td>${nA(r.n)}</td><td class="${kelas(r.s3)}"><b>${f1(r.s3)}</b></td><td>${f1(r.s2)}</td><td>${delta(r.y)}</td>${ktd(r)}<td><span class="chipq ${WQ[r.q]==='s1'?'s1bg':WQ[r.q]+'bg'}">${r.q||'—'}</span></td></tr>`).join('')+'</tbody></table>';
+ return}
+ const bl=v=>v==null?-1e9:Math.round(v*10);
+ const pool=rrRows(cfg).filter(r=>S.reg===''||r.reg===+S.reg),dinilai=pool.filter(r=>r.na!=null);
+ pool.forEach(r=>{if(r.na==null){r.rn=null;return}const l=dinilai.filter(o=>o.md===r.md);r.rn=1+dinilai.filter(o=>bl(o.na)>bl(r.na)).length;r.rm=1+l.filter(o=>bl(o.na)>bl(r.na)).length;r.dm=l.length});
+ const rows=dalam(pool).filter(r=>!q||r.se.toLowerCase().includes(q)).sort((u,v)=>(u.rn==null?1e9:u.rn)-(v.rn==null?1e9:v.rn)||u.se.localeCompare(v.se));
+ $('rank-sub').textContent=`${rows.length} SE ditampilkan. Peringkat Nilai Akhir dari ${cfg.length} kuartal (${cfg.map(o=>o.q+' '+nf(+o.w||0)+'%').join(' + ')}); ${dinilai.length} SE dinilai${pool.length>dinilai.length?`, ${pool.length-dinilai.length} SE tidak lengkap (tidak punya skor di salah satu kuartal, tanpa peringkat)`:''}.`;
+ $('tb-rank').innerHTML=`<table class="rreg"><thead><tr><th>Rank</th><th class="l">SE</th><th class="l">MD</th><th>Rank di MD</th>${rrTh(cfg)}<th>Nilai Akhir</th>${kth}</tr></thead><tbody>`+
+  rows.map(r=>`<tr class="klik" data-es="${r.a}"><td>${r.rn==null?'—':r.rn}</td><td class="l"><button type="button" class="pick" data-es="${r.a}">${esc(r.se)}</button></td><td class="l">${esc(r.mdn)}</td><td>${r.rn==null?'—':r.rm+'/'+r.dm}</td>${rrTd(cfg,r)}<td class="${r.na==null?'na':kelas(r.na)}"><b>${r.na==null?'tidak lengkap':f1(r.na)}</b></td>${ktd(r)}</tr>`).join('')+'</tbody></table>';
 }
 
 /* ---------- Profil ---------- */
@@ -618,11 +700,11 @@ function vProfil(){
  $('es-judul').textContent=`Profil SE: ${k.se}`;
  $('es-teks').innerHTML=`${esc(k.mdn)}. Skor ${QN} <b>${f1(k.s3)}</b> ${QP?`(${QP} ${f1(k.s2)}, ${sg(k.y)} poin)`:'(tanpa pembanding)'}. Peringkat nasional <b>${k.rn}</b> dari <b>${k.dn}</b>, di MD-nya <b>${k.rm}</b> dari <b>${k.dm}</b>. Kuadran <b>${k.q||'—'}</b>. Binaan <b>${nA(k.n)}</b> AHASS aktif (${nA(k.h123)} H123, ${nA(k.h23)} H23).`;
  const kx=KAT.map((x,i)=>i).filter(i=>AV[i]);
- const sp=[{n:'Average Nasional',c:'s2',v:kx.map(i=>NAS.c3[i])},{n:k.se,c:'s1',v:kx.map(i=>k.c3[i])}];
+ const sp=[{n:'Average Nasional',c:'nas',d:1,o:.06,v:kx.map(i=>NAS.c3[i])},{n:k.se,c:'s1',v:kx.map(i=>k.c3[i])}];
  $('es-rad-h').textContent=`Radar skor kategori ${QN}: SE vs Average Nasional`;
  $('leg-es').innerHTML=[...sp].reverse().map(x=>`<span><i class="sw" style="background:var(--${x.c})"></i>${esc(x.n)}</span>`).join('');
  radar($('c-es'),kx.map(i=>KAT[i].n),sp,380);
- {const ix=ITEMS.map((x,i)=>i).filter(itemAda),si=[{n:'Average Nasional',c:'s2',v:ix.map(i=>NAS.i3[i])},{n:k.se,c:'s1',v:ix.map(i=>k.i3?k.i3[i]:null)}];
+ {const ix=ITEMS.map((x,i)=>i).filter(itemAda),si=[{n:'Average Nasional',c:'nas',d:1,o:.06,v:ix.map(i=>NAS.i3[i])},{n:k.se,c:'s1',v:ix.map(i=>k.i3?k.i3[i]:null)}];
   $('es-radi-h').textContent=`Radar skor item ${QN}: SE vs Average Nasional`;
   $('leg-esi').innerHTML=$('leg-es').innerHTML;
   radar($('c-esi'),ix.map(i=>RLBL[i]||ITEMS[i][1]),si,380);}
@@ -643,7 +725,260 @@ function vProfil(){
    `<div class="bx ok"><h4>Apresiasi</h4>${ok.length?`<ul>${ok.slice(0,5).map(o=>`<li>${o.t}</li>`).join('')}</ul>`:'<p class="na" style="margin:0">Belum ada item yang menonjol (skor ≥ 90, naik ≥ 10 poin, atau ≥ 10 poin di atas rata-rata MD).</p>'}</div>`;}
 }
 
+/* ---------- Profil MD: gabungan SE di satu MD ---------- */
+function vProfilMd(){
+ if(S.md!==S.pmMdLalu){S.pmMdLalu=S.md;if(S.md!=='')S.pmMd=+S.md}
+ if(!M.some(o=>o.md===S.pmMd))S.pmMd=(S.md!==''&&M.some(o=>o.md===+S.md))?+S.md:([...M].sort((u,v)=>u.skor-v.skor)[0]||M[0]).md;
+ const o=M.find(x=>x.md===S.pmMd),la=KA.filter(r=>r.md===o.md),c2=rataKat(la,'c2'),i2=rataIt(la,'i2');
+ const lingkup=S.reg===''?'nasional':'Region '+S.reg,jum=f=>o.l.reduce((t,r)=>t+(r[f]||0),0);
+ $('pm-md').innerHTML=[...M].sort((u,v)=>u.n.localeCompare(v.n)).map(x=>`<option value="${x.md}">${esc(x.n)}</option>`).join('');$('pm-md').value=o.md;
+ $('pm-judul').textContent=`Profil MD: ${o.n}`;
+ const sehat=o.l.filter(r=>r.s3!=null&&r1(r.s3)>=S.th).length,dif=o.skor!=null&&o.skor2!=null?o.skor-o.skor2:null;
+ $('pm-teks').innerHTML=`<b>${o.l.length}</b> SE dinilai. Skor rata-rata ${QN} <b>${f1(o.skor)}</b> ${QP?`(${QP} ${f1(o.skor2)}, ${sg(dif)} poin)`:'(tanpa pembanding)'}. Peringkat MD ${lingkup} <b>${o.rank}</b> dari <b>${M.length}</b>. SE dengan skor ≥ ${S.th}: <b>${sehat}</b> dari ${o.l.length}; kuadran Prioritas: <b>${o.prio}</b>. Binaan <b>${nA(jum('n'))}</b> AHASS aktif (${nA(jum('h123'))} H123, ${nA(jum('h23'))} H23).`;
+ const kx=KAT.map((x,i)=>i).filter(i=>AV[i]);
+ const sp=[{n:'Average Nasional',c:'nas',d:1,o:.06,v:kx.map(i=>NAS.c3[i])},{n:o.n,c:'s1',v:kx.map(i=>o.c3[i])}];
+ $('pm-rad-h').textContent=`Radar skor kategori ${QN}: MD vs Average Nasional`;
+ $('leg-pm').innerHTML=[...sp].reverse().map(x=>`<span><i class="sw" style="background:var(--${x.c})"></i>${esc(x.n)}</span>`).join('');
+ radar($('c-pm'),kx.map(i=>KAT[i].n),sp,380);
+ {const ix=ITEMS.map((x,i)=>i).filter(itemAda),si=[{n:'Average Nasional',c:'nas',d:1,o:.06,v:ix.map(i=>NAS.i3[i])},{n:o.n,c:'s1',v:ix.map(i=>o.it[i])}];
+  $('pm-radi-h').textContent=`Radar skor item ${QN}: MD vs Average Nasional`;
+  $('leg-pmi').innerHTML=$('leg-pm').innerHTML;
+  radar($('c-pmi'),ix.map(i=>RLBL[i]||ITEMS[i][1]),si,380);}
+ const batang=v=>cl(v,0,103)/103*100;
+ $('pm-kat-h').textContent=`Skor tiap kategori ${QN}`;
+ $('pm-kat-sub').innerHTML=`Batang = <b>${esc(o.n)}</b>, garis tegak = rata-rata nasional. Angka: MD / Nasional.`;
+ $('pm-kat').innerHTML=KAT.map((t,i)=>{if(!AV[i])return `<div class="item"><span>${t.n} <span class="na">(${t.w})</span></span><span class="na">Belum ada data</span><span></span></div>`;const v=o.c3[i],w=NAS.c3[i];return `<div class="item"><span>${t.n} <span class="na">(${t.w})</span></span><span class="track">${v==null?'':`<i class="isi" style="width:${batang(v)}%;background:var(--${kItem(v)})"></i>`}${w==null?'':`<i class="mk" style="left:calc(${batang(w)}% - 1px)"></i>`}</span><span style="text-align:right">${nf(v)} / ${nf(w)}</span></div>`}).join('');
+ const ord=ITEMS.map((t,i)=>i).sort((u,v)=>ITEMS[u][3]-ITEMS[v][3]||u-v);
+ const terendah=i=>{const x=o.l.filter(r=>r.i3&&r.i3[i]!=null).sort((u,v)=>u.i3[i]-v.i3[i])[0];return x?`<button type="button" class="pick" data-es="${x.a}">${esc(x.se)}</button> <span class="na">(${nf(x.i3[i])})</span>`:'<span class="na">—</span>'};
+ $('pm-item').innerHTML=`<table><thead><tr><th class="l">Item</th><th>Kategori</th><th>Bobot</th><th>Skor ${qp()}</th><th>Skor ${QN}</th><th>Rata-rata Nasional</th><th>Gap vs Nasional</th><th class="l">SE terendah ${QN}</th></tr></thead><tbody>`+ord.map(i=>{const t=ITEMS[i];
+  if(!itemAda(i))return `<tr><td class="l">${namaItem(i)}</td><td>${katN(i)}</td><td>${t[2]}</td><td colspan="4" class="na-q">Belum ada data</td><td class="w na">—</td></tr>`;
+  const v=o.it[i],g=v==null||NAS.i3[i]==null?null:v-NAS.i3[i];return `<tr><td class="l">${namaItem(i)}</td><td>${katN(i)}</td><td>${t[2]}</td><td>${nf(i2[i])}</td><td class="${kItem(v)}"><b>${nf(v)}</b></td><td>${nf(NAS.i3[i])}</td><td>${delta(g)}</td><td class="l">${terendah(i)}</td></tr>`}).join('')+'</tbody></table>';
+ $('pm-se-h').textContent=`Ranking SE di ${o.n} (${o.l.length} SE)`;
+ {const kd=KAT.map((k,i)=>({k,i})).filter(x=>AV[x.i]),rows=[...o.l].sort((u,v)=>u.rm-v.rm||v.s3-u.s3);
+  const allR=L.filter(r=>r.s3!=null),bl=v=>Math.round(v*10),rReg=r=>{const l=allR.filter(x=>x.reg===r.reg);return r.s3==null?'—':`${1+l.filter(x=>bl(x.s3)>bl(r.s3)).length}/${l.length}`};
+  $('pm-se-sub').textContent=`Urut berdasarkan peringkat di MD ${QN}. Kolom Rank Nasional dan Rank Region sama dengan tabel Ranking SE Nasional / per Region. Klik nama SE untuk membuka Profil SE.`;
+  $('pm-se').innerHTML=`<table><thead><tr><th>Rank di MD</th><th class="l">SE</th><th>Rank Nasional</th><th>Rank Region</th><th>AHASS</th><th>Skor ${QN}</th><th>Skor ${qp()}</th><th>Growth</th>${kd.map(x=>`<th>${x.k.n}</th>`).join('')}<th>Kuadran</th></tr></thead><tbody>`+
+   rows.map(r=>`<tr class="klik" data-es="${r.a}"><td><b>${r.rm}</b>/${r.dm}</td><td class="l"><button type="button" class="pick" data-es="${r.a}">${esc(r.se)}</button></td><td>${r.rn}/${r.dn}</td><td>${rReg(r)}</td><td>${nA(r.n)}</td><td class="${kelas(r.s3)}"><b>${f1(r.s3)}</b></td><td>${f1(r.s2)}</td><td>${delta(r.y)}</td>${kd.map(x=>`<td class="${kItem(r.c3[x.i])}">${f1(r.c3[x.i])}</td>`).join('')}<td>${r.q?`<span class="chipq ${WQ[r.q]==='s1'?'s1bg':WQ[r.q]+'bg'}">${r.q}</span>`:'—'}</td></tr>`).join('')+'</tbody></table>';}
+ {const ada=ITEMS.map((t,i)=>i).filter(i=>itemAda(i)&&o.it[i]!=null);const ok=[],ng=[];
+  ada.forEach(i=>{const v=o.it[i],p=i2[i],g=NAS.i3[i]!=null?v-NAS.i3[i]:null,d=p!=null?v-p:null,why=[];
+   if(v>=89.95)why.push(`skor ${nf(v)}`);if(d!=null&&d>=10)why.push(`naik ${sg(d)} dari ${qp()}`);if(g!=null&&g>=10)why.push(`${sg(g)} di atas rata-rata nasional`);
+   if(why.length)ok.push({s:why.length*100+v,t:`<b>${namaItem(i)}</b>: ${why.join(', ')}.`});
+   if(v<59.95){const bawah=o.l.filter(r=>r.i3&&r.i3[i]!=null&&r.i3[i]<59.95).length;
+    ng.push({s:(100-v)*ITEMS[i][2],t:`<b>${namaItem(i)}</b> (skor ${nf(v)}${g!=null&&g<=-.05?`, <span class="down">${sg(g)}</span> vs nasional`:''}${d!=null&&d<=-.05?`, <span class="down">${sg(d)}</span> vs ${qp()}`:''}; ${bawah} dari ${o.l.length} SE di bawah 60): ${AKSI[i]}`})}});
+  ok.sort((u,v)=>v.s-u.s);ng.sort((u,v)=>v.s-u.s);
+  $('pm-rek').innerHTML=`<div class="bx ng"><h4>Perlu pendampingan</h4>${ng.length?`<ul>${ng.slice(0,5).map(x=>`<li>${x.t}</li>`).join('')}</ul>${ng.length>5?`<p class="na" style="font-size:12.5px;margin:4px 0 0">+${ng.length-5} item lain dengan skor < 60.</p>`:''}`:'<p class="na" style="margin:0">Tidak ada item dengan skor rata-rata di bawah 60.</p>'}</div>`+
+   `<div class="bx ok"><h4>Apresiasi</h4>${ok.length?`<ul>${ok.slice(0,5).map(x=>`<li>${x.t}</li>`).join('')}</ul>`:'<p class="na" style="margin:0">Belum ada item yang menonjol (skor ≥ 90, naik ≥ 10 poin, atau ≥ 10 poin di atas rata-rata nasional).</p>'}</div>`;}
+}
+
 /* ---------- Data & Aturan ---------- */
+/* ---------- Checker data per AHASS (nilai mentah sheet untuk kuartal terpilih) ---------- */
+const CK=[['uep','UE Plan'],['uea','UE Aktual'],['nms','UE Sistem (NMS)'],['kpbp','UE KPB Plan'],['kpba','UE KPB Aktual'],['partp','Revenue Part Plan'],['parta','Revenue Part Aktual'],['oilp','Revenue Oil Plan'],['oila','Revenue Oil Aktual'],['icpd','UE Service Visit (ICPD)'],['lcr','LCR'],['pit','Jumlah Pit'],['mek','Jumlah Mekanik'],['bed','Bedah AHASS']];
+const CKQ=['Mekanik belum training','Mekanik TTL 2','Mekanik TTL 3','Rating Google My Business'];
+/* preview nilai hasil hitung per AHASS (urutan = sheet-data.js q[].p) */
+const CKP=[['%Ach UE','r'],['Cluster Ach ≥ 100%','f'],['Deviasi NMS','d'],['%Ach UE KPB','r'],['%Ach Rev Part','r'],['%Ach Rev Oli','r'],['Sales Ability','f'],['Prod. Pit (bln 3)','f'],['Prod. Mekanik (bln 3)','f'],['ICPD ≥ batas','f'],['LCR ≥ batas','f'],['Skor Training','s'],['Skor GMB','s'],['Bedah (rata-rata 3 bln)','b']];
+const ckPv=(t,v)=>{if(v==='excl')return ['<span class="na">dikecualikan</span>','','dikecualikan'];if(v==='nonlcr')return ['<span class="na">bukan LCR</span>','','bukan LCR'];if(v==null)return ['','ksg',''];
+ if(t==='r'){const x=v*100;return [x.toLocaleString('id-ID',{maximumFractionDigits:1})+'%',x>=100?'good':x>=80?'warn':'bad',(x.toFixed(1)).replace('.',',')+'%']}
+ if(t==='f')return [v?'✓ Ya':'✗ Tidak',v?'good':'bad',v?'Ya':'Tidak'];
+ if(t==='d'){const x=v*100;return [x.toLocaleString('id-ID',{maximumFractionDigits:1})+'%',x<=5?'good':x<=10?'warn':'bad',(x.toFixed(1)).replace('.',',')+'%']}
+ if(t==='b'){const x=v*100;return [x.toLocaleString('id-ID',{maximumFractionDigits:0})+'%',x>=100?'good':x>0?'warn':'bad',(x.toFixed(0)).replace('.',',')+'%']}
+ return [v.toLocaleString('id-ID',{maximumFractionDigits:1}),kItem(v),String(Math.round(v*10)/10).replace('.',',')]};
+const CK_HAL=100;let CK_DL=null; /* di viewer Claude: unduhan lewat capability downloads */
+if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>{CK_DL=d}).catch(()=>{});
+const ckNum=v=>v==null?'':typeof v==='number'?v.toLocaleString('id-ID',{maximumFractionDigits:2}):String(v);
+const ckSe=h=>{const l=h.filter(Boolean);return [...new Set(l)].join(' → ')||'—'};
+function ckBaris(){
+ if(!D.ahass)return null;
+ const qn=+QN[1]+(+QN.slice(-2)-26)*4,b6=(qn-1)*3+1,mm=[0,1,2].map(i=>b6+i);
+ const pk=S.ck.k,pv=pk==='preview',ks=pv?[]:pk==='semua'?CK.map(x=>x[0]):pk==='kuartalan'?[]:[pk],pakaiQ=pk==='semua'||pk==='kuartalan';
+ const mdN=S.ck.md,seN=S.ck.se,cari=S.ck.cari.trim().toLowerCase();
+ /* pilihan MD & SE (bergantung region dan MD terpilih) */
+ const dReg=D.ahass.filter(a=>a.q[QN]&&(S.reg===''||a.reg===+S.reg)),mds=[...new Set(dReg.map(a=>a.md))].sort((u,v)=>u.localeCompare(v));
+ const ses=[...new Set(dReg.filter(a=>!mdN||a.md===mdN).flatMap(a=>a.q[QN].se.filter(Boolean)))].sort((u,v)=>u.localeCompare(v));
+ const rows=[];
+ for(const a of dReg){const iq=a.q[QN];
+  if(mdN&&a.md!==mdN)continue;if(seN&&!iq.se.includes(seN))continue;
+  const se=ckSe(iq.se);
+  if(cari&&!(a.k+' '+a.n).toLowerCase().includes(cari))continue;
+  let sel=[];
+  if(pv)sel=(iq.p||[]).slice(0,CKP.length);
+  else{for(const k of ks)for(const m of mm)sel.push(m<=D.bln?a.v[k][m-1]:undefined);if(pakaiQ)for(const v of iq.k)sel.push(v)}
+  const kosong=sel.filter(v=>v===null).length;
+  if(S.ck.kosong&&!kosong)continue;
+  rows.push({a,st:iq.st,se,sel,kosong})}
+ rows.sort((u,v)=>u.a.md.localeCompare(v.a.md)||u.se.localeCompare(v.se)||String(u.a.k).localeCompare(String(v.a.k),undefined,{numeric:true}));
+ return {rows,ks,mm,pakaiQ,pv,mds,ses}}
+function ckRender(){
+ const r=ckBaris();
+ if(!r){$('ck-sub').textContent='Data per AHASS tidak tersedia pada data cadangan. Checker tampil saat data dimuat langsung dari Google Sheet.';['ck-info','ck-tb','ck-hal'].forEach(i=>$(i).innerHTML='');return}
+ const {rows,ks,mm,pakaiQ,pv,mds,ses}=r,nmB=m=>NBY(m-1),lingkup=[S.ck.md?esc(S.ck.md):S.reg!==''?'Region '+S.reg:'semua MD',S.ck.se?'SE '+esc(S.ck.se):''].filter(Boolean).join(', ');
+ $('ck-md').innerHTML=`<option value="">Semua MD (${mds.length})</option>`+mds.map(m=>`<option>${esc(m)}</option>`).join('');$('ck-md').value=S.ck.md;
+ $('ck-se').innerHTML=`<option value="">Semua SE (${ses.length})</option>`+ses.map(m=>`<option>${esc(m)}</option>`).join('');$('ck-se').value=S.ck.se;
+ const nKos=rows.reduce((t,x)=>t+x.kosong,0),nBrs=rows.filter(x=>x.kosong).length;
+ $('ck-info').innerHTML=`<b>${nA(rows.length)}</b> AHASS ${S.ck.cari.trim()||S.ck.kosong?'ditampilkan dari yang ':''}dinilai di ${QN} (${lingkup}). `+(pv?`Preview = hasil hitung per AHASS dari nilai bulanan (hijau baik, kuning perlu dicek, merah rendah/tidak tercapai). Sel kosong = tidak bisa dihitung: <b>${nA(nKos)}</b> sel pada <b>${nA(nBrs)}</b> AHASS.`:`Sel kuning = kosong di sheet: <b>${nA(nKos)}</b> sel pada <b>${nA(nBrs)}</b> AHASS.`);
+ const hal=Math.min(S.ck.hal,Math.max(0,Math.ceil(rows.length/CK_HAL)-1));S.ck.hal=hal;
+ const fix=['Main Dealer','No AHASS','Nama AHASS','Status','Nama SE'];
+ let head,sel;
+ if(pv){head=`<tr>${fix.map(t=>`<th class="l">${t}</th>`).join('')}${CKP.map(([t],i)=>`<th class="${i?'':'g'}" style="white-space:normal;min-width:78px">${t}</th>`).join('')}</tr>`;
+  sel=x=>x.sel.map((v,i)=>{const [h,c]=ckPv(CKP[i][1],v);return `<td class="${c}${i?'':' g1'}">${h}</td>`}).join('')}
+ else{const grp=ks.map(k=>`<th class="g" colspan="3">${CK.find(x=>x[0]===k)[1]}</th>`).join('')+(pakaiQ?`<th class="g" colspan="4">Kuartalan (${QN})</th>`:'');
+  const sub=ks.map(()=>mm.map((m,i)=>`<th${i?'':' class="g"'}>${nmB(m)}</th>`).join('')).join('')+(pakaiQ?CKQ.map((t,i)=>`<th${i?'':' class="g"'}>${t}</th>`).join(''):'');
+  head=`<tr>${fix.map(t=>`<th class="l" rowspan="2">${t}</th>`).join('')}${grp}</tr><tr>${sub}</tr>`;
+  sel=x=>x.sel.map((v,i)=>`<td class="${v===null?'ksg':''}${i%3===0&&i<ks.length*3||i===ks.length*3?' g1':''}">${v===undefined?'<span class="na">belum</span>':v===null?'':esc(ckNum(v))}</td>`).join('')}
+ const ncol=5+(pv?CKP.length:ks.length*3+(pakaiQ?4:0));
+ $('ck-tb').innerHTML=`<table><thead>${head}</thead><tbody>`+
+  rows.slice(hal*CK_HAL,(hal+1)*CK_HAL).map(x=>`<tr><td class="l">${esc(x.a.md)}</td><td class="l">${esc(x.a.k)}</td><td class="l">${esc(x.a.n)}</td><td class="l">${esc(x.st)}</td><td class="l">${esc(x.se)}</td>${sel(x)}</tr>`).join('')+
+  (rows.length?'':`<tr><td class="l na" colspan="${ncol}">Tidak ada AHASS yang cocok.</td></tr>`)+'</tbody></table>';
+ const nh=Math.ceil(rows.length/CK_HAL);
+ $('ck-hal').innerHTML=nh>1?`<button type="button" data-ck-hal="${hal-1}"${hal?'':' disabled'}>‹ Sebelumnya</button><span>Halaman ${hal+1} dari ${nh}</span><button type="button" data-ck-hal="${hal+1}"${hal<nh-1?'':' disabled'}>Berikutnya ›</button>`:'';
+}
+function ckCsv(){
+ const r=ckBaris();if(!r)return;const {rows,ks,mm,pakaiQ,pv}=r;
+ const q=v=>{const t=v==null?'':String(v);return /[";\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t};
+ const head=['Main Dealer','No AHASS','Nama AHASS','Status','Nama SE',...(pv?CKP.map(x=>x[0]+' '+QN):[]),...ks.flatMap(k=>mm.map(m=>CK.find(x=>x[0]===k)[1]+' '+NBY(m-1))),...(pakaiQ?CKQ.map(t=>t+' '+QN):[])];
+ const lines=[head,...rows.map(x=>[x.a.md,x.a.k,x.a.n,x.st,x.se,...x.sel.map((v,i)=>pv?ckPv(CKP[i][1],v)[2]:v===undefined?'':typeof v==='number'?String(v).replace('.',','):v)])].map(l=>l.map(q).join(';'));
+ const isi='\ufeff'+lines.join('\r\n'),nama=`checker-ahass-${QN.replace("'",'')}.csv`;
+ if(CK_DL){CK_DL.save({filename:nama,data:isi}).catch(e=>{if(e&&e.code!=='declined')alert('CSV gagal diunduh di tampilan ini ('+(e&&e.code||e)+').')});return}
+ const url=URL.createObjectURL(new Blob([isi],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download=nama;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+/* ---------- Penilaian per Item (rincian perhitungan skor satu SE) ---------- */
+/* ---------- Penilaian per Item: tabel lebar per SE / MD / AHASS (komponen tiap item sampai skor) ---------- */
+const PI_HAL=100;
+const piG=(p,c)=>p==null||c==null?null:p===0?(c>0?1:null):c/p-1;
+const piN=v=>v==null?'':nf(Math.round(v*10)/10,Number.isInteger(Math.round(v*10)/10)?0:1);
+const piFmt={v1:v=>v==null?'':f1(v),n:v=>v==null?'':nf(v),c:piN,p:v=>v==null?'':pct(v),p2:v=>v==null?'':pct(v,2),g:v=>v==null?'':(v>0?'+':'')+pct(v),s:v=>v==null?'—':f1(v),rp:v=>v==null?'':'Rp '+nf(Math.round(v)),f:v=>v==null?'':v?'✓':'✗',t:v=>v==null?'':String(v),ca:v=>v==null?'':v,pa:v=>v==null?'':pct(v),yt:v=>v==null?'':v,cv:v=>v==null?'':typeof v==='number'?piN(v):String(v)};
+function piSE(r){const d=r.det||{},R=r.r3||{},i3=r.i3||[],A=k=>(R[k]||[]),G=k=>d[k]||{};
+ return {se:r.se,md:r.mdn,a:r.a,nA:r.n,h123:r.h123,h23:r.h23,tot:r.s3,
+  ueP:A('ue')[0],ueA:A('ue')[1],ueS:i3[0],clP:G(1).p,clC:G(1).c,clF:G(1).full,clS:i3[1],nms:A('ak')[0],nmU:G(2).ue,nmN:G(2).nms,nmsS:i3[2],
+  kpP:A('kpb')[0],kpA:A('kpb')[1],kpS:i3[3],paP:A('part')[0],paA:A('part')[1],paS:i3[4],oiP:A('oil')[0],oiA:A('oil')[1],oiS:i3[5],
+  saP:G(6).p,saC:G(6).c,saF:G(6).full,saS:i3[6],piP:G(7).p,piC:G(7).c,piF:G(7).full,piS:i3[7],meP:G(8).p,meC:G(8).c,meF:G(8).full,meS:i3[8],
+  icP:G(9).p,icC:G(9).c,icF:G(9).full,icS:i3[9],lcF:G(10).full,lcP:G(10).p,lcC:G(10).c,lcS:i3[10],trS:i3[11],
+  gmO:G(12).ok!=null?G(12).ok/3:null,gmN:G(12).cnt!=null?G(12).cnt/3:null,gmS:i3[12],bdY:G(13).sum!=null?G(13).sum/3:null,bdN:G(13).cnt!=null?G(13).cnt/3:null,bdS:i3[13],clD:d[1],saD:d[6],piD:d[7],meD:d[8],icD:d[9],lcD:d[10]}}
+/* satu AHASS → bentuk baris yang sama dengan SE/MD (populasi 1 AHASS) */
+/* produktivitas pit/mekanik per kuartal = rata-rata bulanan (UE aktual ÷ jumlah unit ÷ hari kerja) */
+function piProd(a){const v=a.v||{},hk=D.hk||[],qn=+QN[1]+(+QN.slice(-2)-26)*4,b6=(qn-1)*3+1;
+ const pr=(c,m0)=>{const x=[];for(let m=m0;m<m0+3;m++){const u=(v[c]||[])[m-1],h=hk[m-1],e=(v.uea||[])[m-1];if(typeof u==='number'&&u>0&&h>0&&typeof e==='number')x.push(e/u/h)}return x.length?x.reduce((t,y)=>t+y,0)/x.length:null};
+ return {piVP:pr('pit',b6-3),piVC:pr('pit',b6),meVP:pr('mek',b6-3),meVC:pr('mek',b6)}}
+function piAH(a){const iq=a.q[QN],p=iq.p||[],sc=iq.s||{},it=sc.it||[],f=(v)=>v==null?null:(v?1:0),lc=p[24]?1:0;
+ return {md:a.md,k:a.k,n:a.n,st:iq.st,se:ckSe(iq.se),tot:sc.tot,
+  ueP:p[21],ueA:p[22],ueS:it[0],clP:f(p[14]),clC:f(p[1]),clF:1,clAP:p[25],clAC:p[26],clS:it[1],nms:p[2]==='excl'||p[2]==null?null:p[2],nmsX:sc.dev==='excl',nmU:p[27],nmN:p[28],nmsS:it[2],
+  kpP:sc.kp&&sc.kp[0],kpA:sc.kp&&sc.kp[1],kpS:it[3],paP:sc.pa&&sc.pa[0],paA:sc.pa&&sc.pa[1],paS:it[4],oiP:sc.oi&&sc.oi[0],oiA:sc.oi&&sc.oi[1],oiS:it[5],
+  saP:f(p[15]),saC:f(p[6]),saF:1,saVP:p[29],saVC:p[30],saS:it[6],piP:f(p[18]),piC:f(p[7]),piF:1,piS:it[7],meP:f(p[19]),meC:f(p[8]),meF:1,meS:it[8],
+  icP:f(p[16]),icC:f(p[9]),icF:1,icUP:p[31],icUC:p[32],icKP:p[33],icKC:p[34],icS:it[9],lcF:lc,lcP:lc?f(p[17]):null,lcC:lc?f(p[10]):null,lcVP:lc?p[35]:null,lcVC:lc?p[36]:null,lcS:it[10],trS:it[11],
+  trK:iq.k||[],...piProd(a),bdM:(()=>{const qn=+QN[1]+(+QN.slice(-2)-26)*4,b6=(qn-1)*3+1,bv=a.v&&a.v.bed;return [0,1,2].map(i=>bv?bv[b6-1+i]:null)})(),gmO:sc.gm==null?null:sc.gm,gmN:sc.gm==null?null:1,gmS:it[12],bdY:typeof p[13]==='number'?p[13]:null,bdN:1,bdS:it[13]}}
+function piMD(l){const o={md:l[0].md,nSE:l.length},sum=k=>l.some(x=>x[k]!=null)?l.reduce((t,x)=>t+(x[k]||0),0):null,avg=k=>mean(l.map(x=>x[k]));
+ for(const k of Object.keys(l[0]))if(!['se','md','a'].includes(k))o[k]=/S$/.test(k)||k==='tot'||k==='nms'?avg(k):sum(k);return o}
+const piRb=()=>{const v=(D.param&&D.param.sales)||100000;return v>=1000?nf(v/1000)+'rb':nf(v)};
+function piKol(lv){
+ const qa=QP?qp():'Q lalu',qb=QN,qn=+QN[1]+(+QN.slice(-2)-26)*4,b6=(qn-1)*3+1,m2=NBY(b6),m3=NBY(b6+1);
+ const sc=k=>['Score',r=>r[k],'s',1];
+ const gp=(i,t,a,b,lb,ub)=>({i,t,c:[[lb||qa,r=>r[a+'P'],'c'],[ub||qb,r=>r[a+'C'],'c'],['Growth',r=>piG(r[a+'P'],r[a+'C']),'g',0,'bobot 30%'],['%Cont.',r=>r[a+'F']?r[a+'C']/r[a+'F']:null,'p',0,'bobot 70%'],['Nilai Growth',r=>(r[a+'D']||{}).sg,'v1',0,'× 30%'],['Nilai %Cont.',r=>(r[a+'D']||{}).sp,'v1',0,'× 70%'],sc(a+'S')]});
+ return [
+  {i:0,t:'UE Total',c:[['Plan',r=>r.ueP,'n'],['Aktual',r=>r.ueA,'n'],['%Ach',r=>r.ueP?r.ueA/r.ueP:null,'pa'],sc('ueS')]},
+  lv==='ahass'?{i:1,t:'Cluster Ach AHASS (UE ≥ plan)',c:[[`%Ach ${qa}`,r=>r.clAP,'pa'],[`%Ach ${qb}`,r=>r.clAC,'pa'],[`Growth ${qb} vs ${qa}`,r=>piG(r.clAP,r.clAC),'g'],['Cluster Ach',r=>r.clC==null?null:r.clC?'Ach ≥ 100%':'Not Achieved 100%','ca'],sc('clS')]}:gp(1,'Cluster Ach AHASS (UE ≥ plan)','cl'),
+  {i:2,t:'Akurasi NMS',c:[['UE',r=>r.ueA,'n'],['UE Sistem (NMS)',r=>r.nmN,'n'],['Deviasi',r=>r.nms,'p2'],sc('nmsS')]},
+  {i:3,t:'UE KPB',c:[['Plan',r=>r.kpP,'n'],['Aktual',r=>r.kpA,'n'],['%Ach',r=>r.kpP?r.kpA/r.kpP:null,'pa'],sc('kpS')]},
+  {i:4,t:'Revenue Part',c:[['Plan',r=>r.paP,'rp'],['Aktual',r=>r.paA,'rp'],['%Ach',r=>r.paP?r.paA/r.paP:null,'pa'],sc('paS')]},
+  {i:5,t:'Revenue Oli',c:[['Plan',r=>r.oiP,'rp'],['Aktual',r=>r.oiA,'rp'],['%Ach',r=>r.oiP?r.oiA/r.oiP:null,'pa'],sc('oiS')]},
+  lv==='ahass'?{i:6,t:'Sales Ability',c:[[`Rev/UE ${qa}`,r=>r.saVP,'rp'],[`Rev/UE ${qb}`,r=>r.saVC,'rp'],['Sales Ability',r=>r.saC==null?null:r.saC?'≥ '+piRb():'Tidak','ca'],sc('saS')]}:gp(6,'Sales Ability','sa'),...(lv==='ahass'?[['pi',7,'Produktivitas Pit (Cluster Pit)','Pit'],['me',8,'Produktivitas Mekanik (Cluster Mek)','Mekanik']].map(([a,i,t,nm])=>{const lo=(D.param&&D.param.pmin)||8,hi=(D.param&&D.param.pmax)||10,ok=v=>v==null?null:v>=lo&&v<hi?'OK':'NOT OK';return {i,t,c:[[`Produktivitas ${qa}`,r=>r[a+'VP'],'c'],[`Produktivitas ${qb}`,r=>r[a+'VC'],'c'],[`Prod ${nm} ${qa} Kriteria ${lo}-${hi}`,r=>ok(r[a+'VP']),'yt'],[`Prod ${nm} ${qb} Kriteria ${lo}-${hi}`,r=>ok(r[a+'VC']),'yt']]}}):[gp(7,'Produktivitas Pit (Cluster Pit)','pi',0,m2,m3),gp(8,'Produktivitas Mekanik (Cluster Mek)','me',0,m2,m3)]),
+  lv==='ahass'?{i:9,t:'UE ICPD (kontribusi ≥ '+pct(D.param&&D.param.icpd,0)+')',c:[[`UE ICPD ${qa}`,r=>r.icUP,'n'],[`UE ICPD ${qb}`,r=>r.icUC,'n'],[`Kontribusi ${qa}`,r=>r.icKP,'p'],[`Kontribusi ${qb}`,r=>r.icKC,'p'],[`Growth Kontribusi (${qb} − ${qa})`,r=>r.icKP==null||r.icKC==null?null:r.icKC-r.icKP,'g'],['Kontribusi ≥ '+pct(D.param&&D.param.icpd,0),r=>r.icC==null?null:r.icC?'Achieved':'Tidak','yt'],sc('icS')]}:gp(9,'UE ICPD (kontribusi ≥ '+pct(D.param&&D.param.icpd,0)+')','ic'),
+  lv==='ahass'?{i:10,t:'LCR',c:[['AHASS LCR',r=>r.lcF?'Yes':'Tidak','yt'],[`Produktivitas ${qa}`,r=>r.lcVP,'c'],[`Produktivitas ${qb}`,r=>r.lcVC,'c'],[`Apakah Prod ≥ 3 ${qa}`,r=>r.lcP==null?null:r.lcP?'Yes':'Tidak','yt'],[`Apakah Prod ≥ 3 ${qb}`,r=>r.lcC==null?null:r.lcC?'Yes':'Tidak','yt'],sc('lcS')]}:
+  {i:10,t:'LCR',c:[['#AHASS LCR',r=>r.lcF,'c'],[`Prod ≥ 3 ${qa}`,r=>r.lcP,'c'],[`Prod ≥ 3 ${qb}`,r=>r.lcC,'c'],['Growth',r=>piG(r.lcP,r.lcC),'g'],['%AHASS Prod ≥ 3',r=>r.lcF?r.lcC/r.lcF:null,'p'],sc('lcS')]},
+  lv==='ahass'?{i:11,t:'Mech Trained',c:[['TTL 2',r=>r.trK[1],'cv'],['TTL 3',r=>r.trK[2],'cv'],['Untrained',r=>r.trK[0],'cv'],sc('trS')]}:{i:11,t:'Mech Trained',c:[sc('trS')]},
+  lv==='ahass'?{i:12,t:'GMB',c:[['Nilai GMB',r=>r.trK[3],'cv'],['Ach ≥ Target',r=>r.gmO==null?null:r.gmO?'Yes':'Tidak','yt'],sc('gmS')]}:
+  {i:12,t:'GMB',c:[['#AHASS memenuhi',r=>r.gmO,'c'],['Porsi',r=>r.gmN?r.gmO/r.gmN:null,'p'],sc('gmS')]},
+  lv==='ahass'?{i:13,t:'Bedah AHASS',c:[...[0,1,2].map(i=>[`Bedah ${NBY(b6-1+i)}`,r=>r.bdM[i],'cv']),sc('bdS')]}:
+  {i:13,t:'Bedah AHASS',c:[['% AHASS bedah',r=>r.bdN?r.bdY/r.bdN:null,'p'],sc('bdS')]}].filter(g=>itemAda(g.i)).map(g=>lv==='ahass'?{...g,c:g.c.filter(c=>!c[3])}:g).filter(g=>g.c.length)}
+function piData(){
+ const lv=S.pi.lv,pool=L.filter(r=>S.reg===''||r.reg===+S.reg);
+ if(S.pi.gmd!==S.md){S.pi.gmd=S.md;S.pi.md=S.md!==''?D.md[+S.md]:'';S.pi.se=''}
+ const mds=[...new Set(pool.map(r=>r.mdn))].sort((u,v)=>u.localeCompare(v));if(S.pi.md&&!mds.includes(S.pi.md))S.pi.md='';
+ const ses=[...new Set(pool.filter(r=>!S.pi.md||r.mdn===S.pi.md).map(r=>r.se))].sort((u,v)=>u.localeCompare(v));if(S.pi.se&&!ses.includes(S.pi.se))S.pi.se='';
+ const kol=piKol(lv);let fix,rows;
+ if(lv==='ahass'){
+  const cari=S.pi.cari.trim().toLowerCase();
+  rows=(D.ahass||[]).filter(a=>{const iq=a.q[QN];if(!iq)return false;if(S.reg!==''&&a.reg!==+S.reg)return false;if(S.pi.md&&a.md!==S.pi.md)return false;if(S.pi.se&&!iq.se.includes(S.pi.se))return false;return !cari||(a.k+' '+a.n).toLowerCase().includes(cari)})
+   .map(a=>piAH(a))
+   .sort((u,v)=>u.md.localeCompare(v.md)||u.se.localeCompare(v.se)||String(u.k).localeCompare(String(v.k),undefined,{numeric:true}));
+  fix=[['Main Dealer',r=>r.md],['No AHASS',r=>r.k],['Nama AHASS',r=>r.n],['Status',r=>r.st],['Nama SE',r=>r.se]];
+ }else{
+  const se=pool.filter(r=>(!S.pi.md||r.mdn===S.pi.md)&&(lv!=='md'||true)&&(lv==='md'||!S.pi.se||r.se===S.pi.se)).map(piSE);
+  if(lv==='md'){const by={};se.forEach(x=>(by[x.md]||(by[x.md]=[])).push(x));rows=Object.values(by).map(piMD).sort((u,v)=>u.md.localeCompare(v.md));
+   fix=[['Main Dealer',r=>r.md],['Jml SE',r=>r.nSE,'n'],['Jml AHASS',r=>r.nA,'c'],['H123',r=>r.h123,'c'],['H23',r=>r.h23,'c'],['Skor MD',r=>r.tot,'s',1]]}
+  else{rows=se.sort((u,v)=>u.md.localeCompare(v.md)||u.se.localeCompare(v.se));
+   fix=[['Nama SE',r=>r.se],['Main Dealer',r=>r.md],['Jml AHASS',r=>r.nA,'c'],['H123',r=>r.h123,'c'],['H23',r=>r.h23,'c'],['Overall Score',r=>r.tot,'s',1]]}
+ }
+ return {lv,mds,ses,kol,fix,rows}}
+function vPenilaian(){
+ const {lv,mds,ses,kol,fix,rows}=piData();
+ $('pi-lv').value=lv;$('pi-cari-l').hidden=lv!=='ahass';$('pi-se-l').hidden=false;
+ $('pi-md').innerHTML=`<option value="">Semua MD (${mds.length})</option>`+mds.map(m=>`<option>${esc(m)}</option>`).join('');$('pi-md').value=S.pi.md;
+ $('pi-se').innerHTML=`<option value="">Semua SE (${ses.length})</option>`+ses.map(m=>`<option>${esc(m)}</option>`).join('');$('pi-se').value=S.pi.se;
+ $('pi-h').textContent=`Penilaian per Item ${QN}`;
+ $('pi-sub').innerHTML=`Komponen penilaian tiap item sampai keluar skornya: data ${QP?qp():'kuartal lalu'} dan ${QN}, growth, porsi/kontribusi, dan score. Tampilan per SE (komponen penilaian tiap SE sampai Overall Score) atau per AHASS (data tiap AHASS, untuk mengecek apakah penilaian di dashboard sudah benar); mengikuti slicer Region.`;
+ if(lv==='ahass'&&!D.ahass){$('pi-info').textContent='Data per AHASS tidak tersedia pada data cadangan. Tampil saat data dimuat langsung dari Google Sheet.';$('pi-tb').innerHTML='';$('pi-hal').innerHTML='';return}
+ const hal=lv==='ahass'?Math.min(S.pi.hal,Math.max(0,Math.ceil(rows.length/PI_HAL)-1)):0;S.pi.hal=hal;
+ const tampil=lv==='ahass'?rows.slice(hal*PI_HAL,(hal+1)*PI_HAL):rows;
+ $('pi-info').innerHTML=`<b>${nA(rows.length)}</b> ${lv==='ahass'?'AHASS':lv==='md'?'Main Dealer':'SE'} ${S.pi.md?'di '+esc(S.pi.md):''}${S.pi.se?' · SE '+esc(S.pi.se):''}.`;
+ const skD=d=>{if(!d)return '';if(d.x==='nol')return '<div class="skd"><i>Q lalu = Q ini = 0 → 0</i></div>';if(d.x==='penuh')return '<div class="skd"><i>semua AHASS memenuhi → 100</i></div>';if(d.sg==null)return '';return `<div class="skd"><span><b>${f1(d.sg)}</b><i>Growth ×30%</i></span><span><b>${f1(d.sp)}</b><i>%Cont. ×70%</i></span></div>`};
+ const sel=(v,f,isS,dt)=>{const t=piFmt[f||'t'](v);const c=isS?kItem(v):f==='f'?(v==null?'':v?'good':'bad'):f==='ca'?(v==null?'':/^(Ach|≥)/.test(v)?'good':'bad'):f==='pa'?(v==null?'':v>=1?'good':v>=.9?'warn':'bad'):f==='yt'?(v==null?'':v==='Yes'||v==='Achieved'||v==='OK'?'good':'bad'):'';return `<td class="${c}${dt?" skc":""}">${isS?`<b>${t}</b>${skD(dt)}`:esc(t)}</td>`};
+ const fx=(r,[h,fn,f,isS],j)=>{const v=fn(r);if(!f)return `<td class="l">${j===0&&lv==='se'?`<button type="button" class="pick" data-es="${r.a}">${esc(v)}</button>`:esc(v)}</td>`;return sel(v,f,isS)};
+ $('pi-tb').innerHTML=`<table class="pi"><thead><tr>${fix.map(([h,,f])=>`<th rowspan="2" class="${f?'':'l'}">${h}</th>`).join('')}${kol.map(g=>`<th class="g pig${lv==='se'?' pih':''}" colspan="${g.c.length}"${lv==='se'?` data-pi-i="${g.i}" title="Klik untuk melihat range skor"`:''}>${g.t}${lv==='se'?' <span class="ii" aria-hidden="true">ⓘ</span>':''}<br><span class="na" style="font-weight:600">bobot ${ITEMS[g.i][2]}</span></th>`).join('')}</tr><tr>${kol.map(g=>g.c.map(([h,,,isS,sub],j)=>`<th class="${j?'':'g'}${isS?' pis':''}">${h}${sub?`<br><span class="na" style="font-weight:600;font-size:10.5px;white-space:nowrap">${sub}</span>`:''}</th>`).join('')).join('')}</tr></thead><tbody>`+
+  tampil.map(r=>`<tr${lv==='se'?` class="klik" data-es="${r.a}"`:''}>${fix.map((c,j)=>fx(r,c,j)).join('')}${kol.map(g=>g.c.map(([h,fn,f,isS])=>sel(fn(r),f,isS)).join('')).join('')}</tr>`).join('')+
+  (rows.length?'':`<tr><td class="l na" colspan="99">Tidak ada data.</td></tr>`)+'</tbody></table>';
+ const nh=lv==='ahass'?Math.ceil(rows.length/PI_HAL):1;
+ $('pi-hal').innerHTML=nh>1?`<button type="button" data-pi-hal="${hal-1}"${hal?'':' disabled'}>‹ Sebelumnya</button><span>Halaman ${hal+1} dari ${nh}</span><button type="button" data-pi-hal="${hal+1}"${hal<nh-1?'':' disabled'}>Berikutnya ›</button>`:'';
+ $('pi-ket').innerHTML=lv==='ahass'?`Per AHASS: data tiap AHASS (kuartal lalu dan kuartal ini) dan status memenuhi kriteria, untuk pengecekan data. Score hanya ditampilkan di tampilan Per SE. Warna %Ach: hijau ≥ 100%, kuning 90% s.d. &lt; 100%, merah &lt; 90%.`:`Jumlah AHASS = rata-rata per bulan. Growth = kuartal ini ÷ kuartal lalu − 1 (Pit/Mek: bulan ke-3 ÷ bulan ke-2). Score growth-porsi = 30% × nilai growth + 70% × nilai porsi.${lv==='md'?' Kolom jumlah = total SE di MD; Score = rata-rata skor SE.':''} Warna %Ach: hijau ≥ 100%, kuning 90% s.d. &lt; 100%, merah &lt; 90%.`;
+}
+/* keterangan rumus saat header diklik */
+function piRumus(i,cj){
+ const lv=S.pi.lv,T=D.tb||{},prm=D.param||{},pctM=!!prm.pct,t=ITEMS[i],g=piKol(lv).find(x=>x.i===i),kol=g?g.c.map(c=>c[0]):[];
+ const pc=v=>nf(v*100,v*100%1?1:0)+'%';
+ const tabel=(tb,fmt,judul,ket)=>tb&&tb.length?`<h4>${judul}</h4>${ket?`<div class="na" style="font-size:12.5px">${ket}</div>`:''}<table><thead><tr><th>Range</th><th>Skor</th></tr></thead><tbody>${tb.map(([a,b],j)=>{const n=tb[j+1];const r=a<=-1e98?(n?'&lt; '+fmt(n[0]):'semua'):n?`${fmt(a)} s.d. &lt; ${fmt(n[0])}`:'≥ '+fmt(a);return `<tr><td>${r}</td><td><b>${nf(b)}</b></td></tr>`}).join('')}</tbody></table>`:'';
+ const tabelTru=tb=>tb&&tb.length>=4?`<h4>Skor porsi mekanik belum training</h4><table><thead><tr><th>Range</th><th>Skor</th></tr></thead><tbody>${[[pc(tb[0][0]),tb[0][1]],[`&gt; ${pc(tb[0][0])} s.d. ${pc(tb[1][0])}`,tb[1][1]],[`&gt; ${pc(tb[1][0])} s.d. ${pc(tb[2][0])}`,tb[2][1]],[`&gt; ${pc(tb[2][0])}`,tb[3][1]]].map(([r,b])=>`<tr><td>${r}</td><td><b>${nf(b)}</b></td></tr>`).join('')}</tbody></table>`:'';
+ const ach=tabel(T.ACH,pc,'Tabel skor %Ach','');
+ const gr=tabel(T.GR,pc,'Tabel nilai growth','Growth ≤ 0% → nilai 0.').replace('<td>0% s.d.','<td>&gt; 0% s.d.');
+ const por=tb=>tabel(tb,pc,'Tabel nilai %Cont.','%Cont. 0% → nilai 0.').replace('<td>0% s.d.','<td>&gt; 0% s.d.');
+ const lvl=lv==='ahass'?'AHASS ini':'SE di MD ini';
+ const def={
+  'Plan':`Σ plan 3 bulan kuartal ${QN} dari ${lv==='ahass'?'AHASS ini':'semua AHASS SE di MD'}.`,
+  'Aktual':`Σ aktual 3 bulan kuartal ${QN}.`,
+  '%Ach':`<span class="f">%Ach = Aktual ÷ Plan</span>`,
+  'Deviasi':`<span class="f">Deviasi = |100% − Σ UE Sistem (NMS) 3 bulan ÷ Σ UE aktual 3 bulan|</span>; AHASS yang dikecualikan tidak ikut.`,
+  'Growth':`<span class="f">Growth = ${kol[1]||'kuartal ini'} ÷ ${kol[0]||'kuartal lalu'} − 1</span>; bila ${kol[0]||'kuartal lalu'} = 0 dan ${kol[1]||'kuartal ini'} > 0, growth = 100%.`,
+  '%Cont.':`<span class="f">%Cont. = ${kol[1]||'kuartal ini'} ÷ jumlah AHASS${lv==='ahass'?' (= 1)':''}</span>`,
+  'Nilai Growth':'nilai dari Tabel nilai growth sesuai Growth (Growth ≤ 0% → 0); dikali 30% di Score.',
+  'Nilai %Cont.':'nilai dari Tabel nilai porsi sesuai %Cont.; dikali 70% di Score. Kosong bila Score langsung 0 (Q lalu = Q ini = 0) atau 100 (semua AHASS memenuhi).'};
+ let skor='',tb='',cnt='';
+ if([0,3,4,5].includes(i)){skor=`<span class="f">Score = tier %Ach</span>`;tb=ach}
+ else if(i===2){skor=`<span class="f">Score = tier deviasi</span> (makin kecil deviasi makin tinggi skor)`;tb=tabel(T.NMS,v=>pct(v,2),'Tabel skor deviasi NMS','')}
+ else if([1,6,7,8,9].includes(i)||(i===10&&!pctM)){cnt=i===6&&lv==='ahass'?`Kolom ${kol[0]} dan ${kol[1]} = revenue Part + Oli per UE AHASS ini; growth dan skor memakai status (1 = ≥ ${piRb()}, 0 = tidak).`:i===1&&lv==='ahass'?`Kolom ${kol[0]} dan ${kol[1]} = %Ach UE AHASS ini; growth dan skor memakai status Ach (1 = Ach ≥ 100%, 0 = tidak).`:i===7||i===8?`Kolom ${kol[0]} dan ${kol[1]} = jumlah AHASS yang memenuhi kriteria di bulan ke-2 dan ke-3 kuartal.`:`Kolom ${kol[0]} dan ${kol[1]} = jumlah AHASS yang memenuhi kriteria di kuartal lalu dan kuartal ini${lv==='ahass'?' (1 = memenuhi, 0 = tidak)':' (rata-rata per bulan)'}.`;
+  skor=`<span class="f">Score = 30% × nilai growth + 70% × nilai %Cont.</span><br>Khusus: ${kol[0]} = ${kol[1]} = 0 → Score 0; semua AHASS memenuhi (%Cont. 100%) → Score 100.`;tb=gr+por(i===1?T.PCL:T.PU)}
+ else if(i===10){cnt=`#AHASS LCR = AHASS yang ditandai LCR. Prod ≥ 3 = AHASS LCR dengan produktivitas ≥ ${prm.lcrMin||3} FT-FR per hari (Σ 3 bulan ÷ ${prm.lcrHari||75} hari).`;skor=`<span class="f">%AHASS Prod ≥ 3 = Prod ≥ 3 ${QN} ÷ #AHASS LCR</span><br><span class="f">Score = %AHASS Prod ≥ 3 × 100</span> (maks 100)`}
+ else if(i===11){skor=`Per AHASS: <span class="f">50% × skor mekanik belum training + 50% × skor porsi TTL 2+3</span>; Score ${lv==='ahass'?'AHASS':'SE'} = rata-rata AHASS yang datanya lengkap.`;
+  tb=tabelTru(T.TRU)+tabel(T.TTL,pc,'Skor porsi TTL 2+3','')}
+ else if(i===12){skor=pctM?`<span class="f">Porsi = #AHASS memenuhi ÷ jumlah AHASS</span><br><span class="f">Score = Porsi × 100</span>. Memenuhi = rating GMB ≥ batas (2027: H123 ${prm.gmb27&&prm.gmb27.H123!=null?nf(prm.gmb27.H123,1):'—'}, H23 ${prm.gmb27&&prm.gmb27.H23!=null?nf(prm.gmb27.H23,1):'—'}; 2026: tier tertinggi tabel GMB).`:`Score = rata-rata skor tier rating GMB.`;tb=tabel(T.GMB,v=>nf(v,1),'Tabel skor rating GMB','')}
+ else if(i===13){skor=pctM?`<span class="f">% AHASS bedah = rata-rata 3 bulan dari nilai bedah per AHASS</span><br><span class="f">Score = % AHASS bedah × 100</span>`:`Score = rata-rata skor tier bedah.`;if(!pctM)tb=tabel(T.BED,v=>nf(v,2),'Tabel skor bedah','')}
+ const def2=k=>/^Score$/.test(k)?'lihat Rumus Score di bawah.':k==='Deviasi'&&lv==='ahass'?'<span class="f">|100% − (Σ UE Sistem (NMS) ÷ Σ UE Aktual)|</span>, Σ 3 bulan kuartal itu.':k==='UE'?'Aktual UE Total (Σ 3 bulan), sama dengan kolom Aktual di UE Total. Di level SE/MD, perhitungan deviasi hanya memakai AHASS yang tidak dikecualikan.':k==='UE Sistem (NMS)'?'Σ kolom <b>UE Sistem (NMS)</b> di Data_AHASS, 3 bulan (AHASS yang dikecualikan dari penilaian NMS tidak ikut dijumlah di level SE/MD). Deviasi = <span class="f">|100% − Σ UE Sistem (NMS) ÷ Σ UE Aktual|</span> dari total 3 bulan.':/^%Ach /.test(k)?'<span class="f">Σ aktual UE 3 bulan ÷ Σ plan UE 3 bulan</span> AHASS ini pada kuartal itu.':/^Rev\/UE /.test(k)?'<span class="f">(Σ revenue Part + Σ revenue Oli 3 bulan) ÷ Σ UE aktual 3 bulan</span> AHASS ini pada kuartal itu.':k==='Sales Ability'?'<b>≥ '+piRb()+'</b> bila Rev/UE '+QN+' ≥ Rp '+nf((D.param&&D.param.sales)||100000)+' (dihitung 1), selain itu <b>Tidak</b> (0).':k==='Cluster Ach'?'<b>Ach ≥ 100%</b> bila %Ach '+QN+' ≥ 100% (dihitung 1), selain itu <b>Not Achieved 100%</b> (0). Plan = 0 dan aktual &gt; 0 dihitung Ach; plan dan aktual = 0 dihitung Not Achieved.':/^UE ICPD /.test(k)?'Σ UE ICPD 3 bulan AHASS ini pada kuartal itu.':/^Kontribusi Q/.test(k)?'<span class="f">Σ UE ICPD ÷ Σ UE aktual</span> 3 bulan pada kuartal itu.':/^Growth Q.* vs /.test(k)&&i===1?'<span class="f">%Ach '+QN+' ÷ %Ach kuartal lalu − 1</span>.':/^Growth Kontribusi/.test(k)?'<span class="f">Kontribusi '+QN+' − Kontribusi kuartal lalu</span> (selisih poin persen).':/^Kontribusi ≥/.test(k)?'<b>Achieved</b> bila kontribusi ICPD '+QN+' ≥ batas, selain itu <b>Tidak</b>.':/^Bedah /.test(k)?'1 = AHASS ini melakukan bedah (pengecatan/pembersihan tampak depan) di bulan itu, 0 = tidak; sumber Motion.':k==='TTL 2'||k==='TTL 3'?'jumlah mekanik bersertifikat '+k+' di AHASS ini (data kuartalan).':k==='Untrained'?'jumlah mekanik yang belum training di AHASS ini (data kuartalan).':k==='Nilai GMB'?'rating Google My Business AHASS ini (data kuartalan).':k==='Ach ≥ Target'?'<b>Yes</b> bila rating GMB AHASS ini memenuhi target, selain itu <b>Tidak</b>.':/^Produktivitas Q/.test(k)&&(i===7||i===8)?'Rata-rata 3 bulan dari <span class="f">UE aktual ÷ jumlah '+(i===7?'pit':'mekanik')+' ÷ hari kerja</span> AHASS ini pada kuartal itu.':/^Prod .* Kriteria/.test(k)?'<b>OK</b> bila produktivitas kuartal itu (kolom Produktivitas) di rentang '+((D.param&&D.param.pmin)||8)+' s.d. &lt; '+((D.param&&D.param.pmax)||10)+', selain itu <b>NOT OK</b>. Catatan: skor resmi menilai per bulan (bulan ke-2 vs bulan ke-3 kuartal).':/^Produktivitas Q/.test(k)?'Produktivitas LCR per hari: <span class="f">Σ unit LCR 3 bulan ÷ '+((D.param&&D.param.lcrHari)||75)+' hari</span> pada kuartal itu. Kosong bila bukan AHASS LCR.':k==='AHASS LCR'?'<b>Yes</b> bila AHASS ini ditandai AHASS LCR, selain itu <b>Tidak</b> (item LCR tidak dinilai untuk AHASS ini).':/^Apakah Prod ≥ 3/.test(k)?'<b>Yes</b> bila produktivitas LCR AHASS ini ≥ '+((D.param&&D.param.lcrMin)||3)+' per hari pada kuartal itu, selain itu <b>Tidak</b>. Kosong bila bukan AHASS LCR.':k==='#AHASS LCR'?'jumlah AHASS yang ditandai LCR.':/^Prod ≥ 3/.test(k)?'jumlah AHASS LCR dengan produktivitas LCR ≥ '+(prm.lcrMin||3)+' per hari pada kuartal itu.':k==='%AHASS Prod ≥ 3'?'<span class="f">Prod ≥ 3 '+QN+' ÷ #AHASS LCR</span>':k==='#AHASS memenuhi'?'jumlah AHASS dengan rating GMB memenuhi batas.':k==='% AHASS bedah'?'<span class="f">rata-rata 3 bulan nilai bedah ÷ jumlah AHASS</span>':'';
+ const lst=kol.map((k,j)=>{const d=def[k]||def2(k);return `<li class="${j===cj?'on':''}"><b>${k}</b>${d?': '+d:''}</li>`}).join('');
+ $('pi-pop-isi').innerHTML=`<h3 id="pi-pop-h">${t[0]} <span class="na" style="font-size:13px;font-weight:600">· bobot ${t[2]}</span></h3>
+  <h4>Rumus Score</h4><div>${skor}</div>
+  ${tb||'<div class="na" style="font-size:12.5px;margin-top:6px">Tidak memakai tabel range; Score dihitung langsung dari rumus di atas.</div>'}`;
+ $('pi-pop').hidden=false;$('pi-x').focus()}
+function piCsv(){
+ const {lv,kol,fix,rows}=piData();const q=v=>{const t=v==null?'':String(v);return /[";\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t};
+ const head=[...fix.map(c=>c[0]),...kol.flatMap(g=>g.c.map(c=>g.t+' - '+c[0]))];
+ const body=rows.map(r=>[...fix.map(([h,fn,f])=>f?piFmt[f](fn(r)):fn(r)),...kol.flatMap(g=>g.c.map(([h,fn,f])=>piFmt[f||'t'](fn(r))))]);
+ const isi='﻿'+[head,...body].map(l=>l.map(q).join(';')).join('\r\n'),nama=`penilaian-per-item-${lv}-${QN.replace("'",'')}.csv`;
+ if(CK_DL){CK_DL.save({filename:nama,data:isi}).catch(e=>{if(e&&e.code!=='declined')alert('CSV gagal diunduh di tampilan ini ('+(e&&e.code||e)+').')});return}
+ const url=URL.createObjectURL(new Blob([isi],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=nama;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+function vChecker(){
+ $('ck-h').textContent=`Checker data per AHASS ${QN}`;
+ $('ck-sub').innerHTML=`Nilai bulanan dari sheet Data_AHASS${+QN.slice(-2)>26?'_2027':''} untuk AHASS yang ikut dinilai di ${QN}. Saring per Main Dealer, SE, dan AHASS (mengikuti slicer Region). Dipakai untuk mengecek kesalahan pengisian nilai. Pilih <b>Preview nilai</b> untuk melihat hasil hitung per AHASS.`;
+ if(!$('ck-k').options.length)$('ck-k').innerHTML='<option value="preview">Preview nilai (hasil hitung per AHASS)</option><option value="semua">Semua indikator (nilai bulanan)</option>'+CK.map(([k,n])=>`<option value="${k}">${n}</option>`).join('')+'<option value="kuartalan">Training &amp; GMB (kuartalan)</option>';
+ if(S.ck.gmd!==S.md){S.ck.gmd=S.md;S.ck.md=S.md!==''?D.md[+S.md]:'';S.ck.se='';S.ck.hal=0}
+ if(D.ahass){const ok=D.ahass.some(a=>a.q[QN]&&(S.reg===''||a.reg===+S.reg)&&(!S.ck.md||a.md===S.ck.md));if(!ok){S.ck.md='';S.ck.se=''}
+  if(S.ck.se&&!D.ahass.some(a=>a.q[QN]&&(!S.ck.md||a.md===S.ck.md)&&a.q[QN].se.includes(S.ck.se)))S.ck.se=''}
+ $('ck-k').value=S.ck.k;ckRender()}
 function vAturan(){
  const yq=D.qth?D.qth[QN]:0,th=D.th&&D.th[yq];
  $('bobot-sub').textContent=`Bobot ${yq?2027:2026} (berlaku untuk ${QN}) dari sheet Bobot_KPI. Bobot 2026 dan 2027 diatur terpisah; bobot 0 = item tidak dinilai tahun itu. Project Sarasehan SE dihapus.`;
@@ -660,7 +995,7 @@ function galat(e){
  b.hidden=false;b.innerHTML='<p><b>Ada bagian yang gagal ditampilkan.</b> Coba pilih tab lain atau muat ulang halaman. Pesan teknis: '+esc(e&&e.message?e.message:e)+'</p>';
 }
 window.addEventListener('error',e=>{try{galat(e.error||e.message)}catch(x){}});
-const VIEW={ringkasan:vRingkasan,mapping:vMapping,ranking:vRanking,rankreg:vRankReg,profil:vProfil,aturan:vAturan};
+const VIEW={ringkasan:vRingkasan,mapping:vMapping,ranking:vRanking,rankreg:vRankReg,profilmd:vProfilMd,profil:vProfil,aturan:vAturan,checker:vChecker,penilaian:vPenilaian};
 function banner(){
  const t=[];
  if(D.sumber==='cadangan')t.push(`<p>• <b>Google Sheet gagal dimuat</b> (${esc(SUMBER.pesan||'')}). Ditampilkan data cadangan per ${esc(D.tanggal||'')}.</p>`);
@@ -688,12 +1023,33 @@ function mulai(data){
  $('f-reg').innerHTML='<option value="">Semua Region</option>'+regs.map(r=>`<option value="${r}">Region ${r}</option>`).join('');
  const isiMd=()=>{const ada=new Set(K.map(r=>r.md));if(S.md!==''&&!ada.has(+S.md))S.md='';$('f-md').innerHTML='<option value="">Semua MD</option>'+D.md.map((m,i)=>({m,i})).filter(o=>ada.has(o.i)).sort((u,v)=>u.m.localeCompare(v.m)).map(o=>`<option value="${o.i}">${esc(o.m)}</option>`).join('');$('f-md').value=S.md};
  isiMd();
+ document.addEventListener('change',e=>{const t=e.target.closest('[data-rrq],[data-rrw]');if(!t)return;const pn=t.closest('.rr-cfg');const cfg=[0,1,2].map(j=>{const q=pn.querySelector(`[data-rrq="${j}"]`).value,w=pn.querySelector(`[data-rrw="${j}"]`).value;return q?{q,w:w===''?0:Math.max(0,Math.min(100,+w||0))}:null}).filter(Boolean);if(t.matches('[data-rrq]')&&t.value&&!cfg.some((o,j)=>j!==+t.dataset.rrq&&o.q===t.value)){const o=cfg.find(o=>o.q===t.value);if(o&&!o.w){const sisa=100-cfg.reduce((s,x)=>s+(+x.w||0),0);o.w=Math.max(0,sisa)}}S.rrq=cfg;try{localStorage.setItem('dad-rrq',JSON.stringify(cfg))}catch(x){}vRankReg();vRanking()});
+ document.addEventListener('change',e=>{if(e.target.id!=='f-rkq')return;S.rkq=e.target.value;vRanking()});
+ document.addEventListener('click',e=>{if(!e.target.closest('[data-rrreset]'))return;S.rrq=null;try{localStorage.removeItem('dad-rrq')}catch(x){}vRankReg();vRanking()});
  document.addEventListener('change',e=>{const k=e.target.closest('[data-kuota]');if(!k)return;const v=Math.max(0,Math.floor(+k.value||0));if(v)S.kuota[k.dataset.kuota]=v;else delete S.kuota[k.dataset.kuota];try{localStorage.setItem('dad-kuota',JSON.stringify(S.kuota))}catch(x){}vRankReg()});
  $('f-reg').addEventListener('change',e=>{S.reg=e.target.value;S.esSe=null;siapkan();isiMd();render()});
  $('f-q').addEventListener('change',e=>{S.q=e.target.value;S.esSe=null;siapkan();render()});
  $('f-md').addEventListener('change',e=>{S.md=e.target.value;render()});
  $('f-th').addEventListener('change',e=>{S.th=+e.target.value;render()});
  $('es-se').addEventListener('change',e=>{S.esSe=+e.target.value;render()});
+ $('pm-md').addEventListener('change',e=>{S.pmMd=+e.target.value;render()});
+ $('ck-k').addEventListener('change',e=>{S.ck.k=e.target.value;S.ck.hal=0;ckRender()});
+ {let t;$('ck-cari').addEventListener('input',e=>{clearTimeout(t);t=setTimeout(()=>{S.ck.cari=e.target.value;S.ck.hal=0;ckRender()},200)})}
+ $('pi-lv').addEventListener('change',e=>{S.pi.lv=e.target.value;S.pi.hal=0;render()});
+ $('pi-md').addEventListener('change',e=>{S.pi.md=e.target.value;S.pi.se='';S.pi.hal=0;render()});
+ $('pi-se').addEventListener('change',e=>{S.pi.se=e.target.value;S.pi.hal=0;render()});
+ {let t;$('pi-cari').addEventListener('input',e=>{clearTimeout(t);t=setTimeout(()=>{S.pi.cari=e.target.value;S.pi.hal=0;render()},200)})}
+ $('pi-csv').addEventListener('click',piCsv);
+ $('pi-tb').addEventListener('click',e=>{const h=e.target.closest('th[data-pi-i]');if(!h)return;piRumus(+h.dataset.piI,h.dataset.piC==null?-1:+h.dataset.piC)});
+ $('pi-x').addEventListener('click',()=>{$('pi-pop').hidden=true});
+ $('pi-pop').addEventListener('click',e=>{if(e.target.id==='pi-pop')$('pi-pop').hidden=true});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pi-pop').hidden)$('pi-pop').hidden=true});
+ $('pi-hal').addEventListener('click',e=>{const b=e.target.closest('[data-pi-hal]');if(!b||b.disabled)return;S.pi.hal=+b.dataset.piHal;render()});
+ $('ck-md').addEventListener('change',e=>{S.ck.md=e.target.value;S.ck.se='';S.ck.hal=0;ckRender()});
+ $('ck-se').addEventListener('change',e=>{S.ck.se=e.target.value;S.ck.hal=0;ckRender()});
+ $('ck-kosong').addEventListener('change',e=>{S.ck.kosong=e.target.checked;S.ck.hal=0;ckRender()});
+ $('ck-csv').addEventListener('click',ckCsv);
+ $('ck-hal').addEventListener('click',e=>{const b=e.target.closest('[data-ck-hal]');if(!b||b.disabled)return;S.ck.hal=+b.dataset.ckHal;ckRender();$('ck-panel').scrollIntoView({block:'start'})});
  $('f-cari').addEventListener('input',e=>{S.cari=e.target.value;vRanking()});
  document.addEventListener('click',e=>{
   const ah=e.target.closest('[data-ah]');if(ah){const row=document.querySelector(`tr[data-ahr="${ah.dataset.ah}"]`);if(row){row.hidden=!row.hidden;ah.textContent=(row.hidden?'▸':'▾')+' Klik: rincian item'}return}if(e.target.closest('[data-kuota]'))return;const es=e.target.closest('[data-es]');if(es){bukaProfil(+es.dataset.es);return}
@@ -712,7 +1068,10 @@ function jalankan(d){try{mulai(d)}catch(x){galat(x);try{console.error(x)}catch(y
 
 const SUMBER={waktu:'',pesan:''};
 function terapkan(d){if(d.bobot&&d.bobot.length===14){d.bobot.forEach((w,i)=>{ITEMS[i][2]=w});KAT.forEach((k,ci)=>{k.w=ITEMS.filter(t=>t[3]===ci).reduce((s,t)=>s+t[2],0)})}
- const el=$('sumber');if(el){el.textContent=d.sumber==='cadangan'?`Data cadangan (${d.tanggal})`:`Spreadsheet · ${SUMBER.waktu}`;el.classList.toggle('cad',d.sumber==='cadangan')}}
+ const el=$('sumber');if(el){const p2=n=>String(n).padStart(2,'0');let tx;
+  if(d.sumber==='cadangan'){const m=String(d.tanggal||'').match(/^(\d{1,2})\s+(\S+)\s+(\d{4})/);tx=m?`${p2(m[1])}-${m[2]}-${m[3]}`:String(d.tanggal||'')}
+  else{const t=SUMBER.tgl||new Date();tx=`${p2(t.getDate())}-${NB[t.getMonth()]}-${t.getFullYear()} (${p2(t.getHours())}.${p2(t.getMinutes())})`}
+  el.innerHTML=`<span class="ico" aria-hidden="true">🕒</span><span>Data Update :</span> <b>${esc(tx)}</b>${d.sumber==='cadangan'?'<span class="cad-t">⚠ Data cadangan, bukan data terbaru</span>':d.sumber==='snapshot'?'<span class="cad-t" style="color:var(--muted)">Salinan Google Sheet pada waktu ini</span>':''}`;el.title=d.sumber==='cadangan'?'Data cadangan: Google Sheet gagal dimuat':d.sumber==='snapshot'?'Salinan data Google Sheet (halaman ini tidak bisa membaca Google Sheet langsung)':'Data langsung dari Google Sheet';el.classList.toggle('cad',d.sumber==='cadangan')}}
 /* ===== Versi login (Vercel / Apps Script): login, pemuat data, pencatatan aktivitas, tab Pemakaian (admin) =====
    Transport: window.__RPC(fn,args) → Promise<teks JSON> (Vercel), atau google.script.run (Apps Script). */
 (function(){
