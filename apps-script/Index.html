@@ -349,13 +349,13 @@ const ITEMS=[
  ['Revenue Part','Part',5,1,'Σ aktual ÷ Σ plan revenue part','Tier sama dengan UE Total'],
  ['Revenue Oli','Oli',5,1,'Σ aktual ÷ Σ plan revenue oli','Tier sama dengan UE Total'],
  ['Sales Ability','Sales',5,1,'%Gr #AHASS dengan (Part + Oli) per UE ≥ Rp 100.000, kuartal ini dibanding kuartal lalu (tag NEW)','30% pertumbuhan + 70% porsi (porsi <20% = 25; <35% = 50; <50% = 75; ≥50% = 100)'],
- ['Cluster Pit Productivity','Pit',5,3,'AHASS dengan UE ÷ pit ÷ hari kerja 8 sampai <10, bulan ke-3 dibanding bulan ke-2','Sama dengan Sales Ability'],
- ['Cluster Mech Productivity','Mek',5,3,'AHASS dengan UE ÷ mekanik ÷ hari kerja 8 sampai <10, bulan ke-3 dibanding bulan ke-2','Sama dengan Sales Ability'],
+ ['Cluster Pit Productivity','Pit',5,3,'AHASS dengan UE ÷ pit ÷ hari kerja ≥8 dan <10, bulan ke-3 dibanding bulan ke-2','Sama dengan Sales Ability'],
+ ['Cluster Mech Productivity','Mek',5,3,'AHASS dengan UE ÷ mekanik ÷ hari kerja ≥8 dan <10, bulan ke-3 dibanding bulan ke-2','Sama dengan Sales Ability'],
  ['ICPD','ICPD',5,4,'%Gr #AHASS dengan kontribusi ICPD > 10% dari UE','Sama dengan Sales Ability'],
  ['AHASS Productivity LCR','LCR',15,5,'%AHASS dengan produktivitas LCR ≥ 3 FT-FR per hari (Σ 3 bulan ÷ 75 hari); tag NEW, "Penilaian Individu"; sumber WOS','Skor = % AHASS yang memenuhi × 100 (maks 100)'],
  ['Mech Trained','Training',3,2,'%Untrained dan TTL 2&3 ≥ 50% dari total mekanik','Per AHASS: 50% skor mekanik belum training + 50% skor porsi TTL 2+3'],
- ['GMB','GMB',6,2,'%AHASS dengan rating Google My Business ≥ 4,4','Skor = % AHASS yang memenuhi × 100'],
- ['Bedah AHASS','Bedah',6,2,'%AHASS yang melakukan aktivitas pengecatan atau pembersihan tampak depan; sumber Motion','Skor = rata-rata 3 bulan dari % AHASS yang melakukan bedah × 100']];
+ ['GMB','GMB',6,2,'Rating Google My Business tiap AHASS diberi skor sesuai tabel GMB','Skor = rata-rata skor GMB AHASS (AVERAGEIF, hanya AHASS yang punya data GMB)'],
+ ['Bedah AHASS','Bedah',6,2,'AHASS yang melakukan aktivitas pengecatan atau pembersihan tampak depan; sumber Motion','Skor = rata-rata skor bedah AHASS (AVERAGEIF); skor AHASS = tabel bedah dari rata-rata bedah 2 bulan terakhir kuartal (Q2: Mei & Jun)']];
 const S={kuota:(()=>{try{return JSON.parse(localStorage.getItem('dad-kuota')||'{}')}catch(x){return {}}})(),rrq:(()=>{try{const v=JSON.parse(localStorage.getItem('dad-rrq')||'null');return Array.isArray(v)?v:null}catch(x){return null}})(),reg:'',md:'',th:70,q:'',tab:'ringkasan',esSe:null,cari:'',pi:{lv:'se',md:'',se:'',cari:'',hal:0,gmd:null},ck:{k:'preview',cari:'',md:'',se:'',gmd:null,kosong:false,hal:0}};
 const nf=(v,d=0)=>v==null?'—':v.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
 const f1=v=>nf(v,1);
@@ -383,7 +383,10 @@ let D,L,K,KA,M,NAS;
 function prov(c,y){if(!c)return null;const th=D.th&&D.th[y],w=th?th.kw:KAT.map(k=>k.w);let x=0,t=0;for(let i=0;i<c.length;i++){if(!(w[i]>0))continue;if(c[i]==null)return null;x+=c[i]*w[i];t+=w[i]}return t?x/t:null}
 /* kategori kuartal pembanding diselaraskan dengan nama kategori kuartal dipilih (bisa beda tahun) */
 const katKe=(b,y)=>{if(!b)return null;if(!D.th||b.th==null||b.th===y)return b.cat;const nm=D.th[b.th].kat;return KAT.map(k=>{const j=nm.indexOf(k.n);return j<0?null:b.cat[j]})};
+const prodR=()=>`≥${(D&&D.param&&D.param.pmin)||8} dan <${(D&&D.param&&D.param.pmax)||10}`;
+const prodTxt=t=>typeof t==='string'?t.replace(/≥8 dan <10/g,prodR()):t;
 function siapkan(){
+ ITEMS.forEach(x=>{x[4]=prodTxt(x[4].replace(/≥\d+(?:[.,]\d+)? dan <\d+(?:[.,]\d+)?/g,'≥8 dan <10'))});
  QN=S.q;const p=qSebelum(QN);QP=D.q.indexOf(p)>=0?p:null;const YQ=D.qth?D.qth[QN]:0;pakaiTahun(YQ);
  NBLN=D.bln;BLN=[];for(let i=0;i<NBLN;i++)BLN.push(i);
  L=[];D.se.forEach((s,i)=>{const c=s.d[QN];if(!c)return;const b=QP?s.d[QP]:null,s3=prov(c.cat,c.th),s2=b?prov(b.cat,b.th):null;
@@ -404,8 +407,8 @@ const AKSI=[
  'Cek ketersediaan part fast-moving dan pastikan SA menawarkan penggantian part saat servis.',
  'Pastikan penawaran ganti oli di setiap servis; cek stok oli dan jalankan promo/bundling bila perlu.',
  'Coaching SA untuk menaikkan (Part + Oli) per UE ke ≥ Rp 100.000; pantau per AHASS tiap bulan.',
- 'Atur alokasi pit dan sistem booking agar UE per pit per hari di rentang 8–<10; evaluasi pit idle atau overload.',
- 'Seimbangkan beban mekanik (UE per mekanik per hari 8–<10); pertimbangkan rotasi atau penambahan mekanik.',
+ 'Atur alokasi pit dan sistem booking agar UE per pit per hari di rentang ≥8 dan <10; evaluasi pit idle atau overload.',
+ 'Seimbangkan beban mekanik (UE per mekanik per hari ≥8 dan <10); pertimbangkan rotasi atau penambahan mekanik.',
  'Jadwalkan kegiatan ICPD rutin (komunitas, fleet, kunjungan) agar kontribusi > 10% dari UE.',
  'Pantau produktivitas LCR (FT-FR per hari) per AHASS; coaching kapasitas layanan dan pastikan input WOS lengkap.',
  'Jadwalkan training untuk mekanik yang belum terlatih dan dorong sertifikasi TTL 2/3.',
@@ -682,8 +685,8 @@ function fakta(r,i){
   case 4:return `Aktual ${rp(a.part[1])} dari plan ${rp(a.part[0])} (${pc(a.part[2])})`;
   case 5:return `Aktual ${rp(a.oil[1])} dari plan ${rp(a.oil[0])} (${pc(a.oil[2])})`;
   case 6:return `AHASS (Part + Oli) per UE > Rp 100.000: ${nf(a.sa[1])} (kuartal lalu ${nf(a.sa[0])}); porsi ${pc(a.sa[2])}`;
-  case 7:return `AHASS produktivitas pit 8–<10: ${nf(a.pit[1])} (bulan ke-2: ${nf(a.pit[0])}); porsi ${pc(a.pit[2])}`;
-  case 8:return `AHASS produktivitas mekanik 8–<10: ${nf(a.mek[1])} (bulan ke-2: ${nf(a.mek[0])}); porsi ${pc(a.mek[2])}`;
+  case 7:return `AHASS produktivitas pit ${prodR()}: ${nf(a.pit[1])} (bulan ke-2: ${nf(a.pit[0])}); porsi ${pc(a.pit[2])}`;
+  case 8:return `AHASS produktivitas mekanik ${prodR()}: ${nf(a.mek[1])} (bulan ke-2: ${nf(a.mek[0])}); porsi ${pc(a.mek[2])}`;
   case 9:return `AHASS kontribusi ICPD > 10%: ${nf(a.icpd[1])} (kuartal lalu ${nf(a.icpd[0])}); porsi ${pc(a.icpd[2])}`;
   case 10:return `AHASS LCR ≥ 3 per hari: ${nf(a.lcr[1])} dari ${nf(a.lcr[2])} AHASS LCR (kuartal lalu ${nf(a.lcr[0])}); ${pc(a.lcr[3])}`;
   default:return 'Belum ada data di file';
@@ -718,7 +721,7 @@ function vProfil(){
   ada.forEach(i=>{const v=k.i3[i],p=k.i2?k.i2[i]:null,g=mdk.it[i]!=null?v-mdk.it[i]:null,d=p!=null?v-p:null,why=[];
    if(v>=89.95)why.push(`skor ${nf(v)}`);if(d!=null&&d>=10)why.push(`naik ${sg(d)} dari ${qp()}`);if(g!=null&&g>=10)why.push(`${sg(g)} di atas rata-rata MD`);
    if(why.length)ok.push({i,s:why.length*100+v,t:`<b>${namaItem(i)}</b>: ${why.join(', ')}.`});
-   if(v<59.95)ng.push({i,s:(100-v)*ITEMS[i][2],t:`<b>${namaItem(i)}</b> (skor ${nf(v)}${g!=null&&g<=-.05?`, <span class="down">${sg(g)}</span> vs MD`:''}${d!=null&&d<=-.05?`, <span class="down">${sg(d)}</span> vs ${qp()}`:''}): ${AKSI[i]}`});});
+   if(v<59.95)ng.push({i,s:(100-v)*ITEMS[i][2],t:`<b>${namaItem(i)}</b> (skor ${nf(v)}${g!=null&&g<=-.05?`, <span class="down">${sg(g)}</span> vs MD`:''}${d!=null&&d<=-.05?`, <span class="down">${sg(d)}</span> vs ${qp()}`:''}): ${prodTxt(AKSI[i])}`});});
   ok.sort((u,v)=>v.s-u.s);ng.sort((u,v)=>v.s-u.s);
   $('es-rek').innerHTML=`<div class="bx ng"><h4>Perlu pendampingan</h4>${ng.length?`<ul>${ng.slice(0,5).map(o=>`<li>${o.t}</li>`).join('')}</ul>${ng.length>5?`<p class="na" style="font-size:12.5px;margin:4px 0 0">+${ng.length-5} item lain dengan skor < 60.</p>`:''}`:'<p class="na" style="margin:0">Tidak ada item dengan skor di bawah 60.</p>'}</div>`+
    `<div class="bx ok"><h4>Apresiasi</h4>${ok.length?`<ul>${ok.slice(0,5).map(o=>`<li>${o.t}</li>`).join('')}</ul>`:'<p class="na" style="margin:0">Belum ada item yang menonjol (skor ≥ 90, naik ≥ 10 poin, atau ≥ 10 poin di atas rata-rata MD).</p>'}</div>`;}
@@ -763,7 +766,7 @@ function vProfilMd(){
    if(v>=89.95)why.push(`skor ${nf(v)}`);if(d!=null&&d>=10)why.push(`naik ${sg(d)} dari ${qp()}`);if(g!=null&&g>=10)why.push(`${sg(g)} di atas rata-rata nasional`);
    if(why.length)ok.push({s:why.length*100+v,t:`<b>${namaItem(i)}</b>: ${why.join(', ')}.`});
    if(v<59.95){const bawah=o.l.filter(r=>r.i3&&r.i3[i]!=null&&r.i3[i]<59.95).length;
-    ng.push({s:(100-v)*ITEMS[i][2],t:`<b>${namaItem(i)}</b> (skor ${nf(v)}${g!=null&&g<=-.05?`, <span class="down">${sg(g)}</span> vs nasional`:''}${d!=null&&d<=-.05?`, <span class="down">${sg(d)}</span> vs ${qp()}`:''}; ${bawah} dari ${o.l.length} SE di bawah 60): ${AKSI[i]}`})}});
+    ng.push({s:(100-v)*ITEMS[i][2],t:`<b>${namaItem(i)}</b> (skor ${nf(v)}${g!=null&&g<=-.05?`, <span class="down">${sg(g)}</span> vs nasional`:''}${d!=null&&d<=-.05?`, <span class="down">${sg(d)}</span> vs ${qp()}`:''}; ${bawah} dari ${o.l.length} SE di bawah 60): ${prodTxt(AKSI[i])}`})}});
   ok.sort((u,v)=>v.s-u.s);ng.sort((u,v)=>v.s-u.s);
   $('pm-rek').innerHTML=`<div class="bx ng"><h4>Perlu pendampingan</h4>${ng.length?`<ul>${ng.slice(0,5).map(x=>`<li>${x.t}</li>`).join('')}</ul>${ng.length>5?`<p class="na" style="font-size:12.5px;margin:4px 0 0">+${ng.length-5} item lain dengan skor < 60.</p>`:''}`:'<p class="na" style="margin:0">Tidak ada item dengan skor rata-rata di bawah 60.</p>'}</div>`+
    `<div class="bx ok"><h4>Apresiasi</h4>${ok.length?`<ul>${ok.slice(0,5).map(x=>`<li>${x.t}</li>`).join('')}</ul>`:'<p class="na" style="margin:0">Belum ada item yang menonjol (skor ≥ 90, naik ≥ 10 poin, atau ≥ 10 poin di atas rata-rata nasional).</p>'}</div>`;}
@@ -774,7 +777,7 @@ function vProfilMd(){
 const CK=[['uep','UE Plan'],['uea','UE Aktual'],['nms','UE Sistem (NMS)'],['kpbp','UE KPB Plan'],['kpba','UE KPB Aktual'],['partp','Revenue Part Plan'],['parta','Revenue Part Aktual'],['oilp','Revenue Oil Plan'],['oila','Revenue Oil Aktual'],['icpd','UE Service Visit (ICPD)'],['lcr','LCR'],['pit','Jumlah Pit'],['mek','Jumlah Mekanik'],['bed','Bedah AHASS']];
 const CKQ=['Mekanik belum training','Mekanik TTL 2','Mekanik TTL 3','Rating Google My Business'];
 /* preview nilai hasil hitung per AHASS (urutan = sheet-data.js q[].p) */
-const CKP=[['%Ach UE','r'],['Cluster Ach ≥ 100%','f'],['Deviasi NMS','d'],['%Ach UE KPB','r'],['%Ach Rev Part','r'],['%Ach Rev Oli','r'],['Sales Ability','f'],['Prod. Pit (bln 3)','f'],['Prod. Mekanik (bln 3)','f'],['ICPD ≥ batas','f'],['LCR ≥ batas','f'],['Skor Training','s'],['Skor GMB','s'],['Bedah (rata-rata 3 bln)','b']];
+const CKP=[['%Ach UE','r'],['Cluster Ach ≥ 100%','f'],['Deviasi NMS','d'],['%Ach UE KPB','r'],['%Ach Rev Part','r'],['%Ach Rev Oli','r'],['Sales Ability','f'],['Prod. Pit (bln 3)','f'],['Prod. Mekanik (bln 3)','f'],['ICPD ≥ batas','f'],['LCR ≥ batas','f'],['Skor Training','s'],['Skor GMB','s'],['Bedah (rata-rata 2 bln terakhir)','b']];
 const ckPv=(t,v)=>{if(v==='excl')return ['<span class="na">dikecualikan</span>','','dikecualikan'];if(v==='nonlcr')return ['<span class="na">bukan LCR</span>','','bukan LCR'];if(v==null)return ['','ksg',''];
  if(t==='r'){const x=v*100;return [x.toLocaleString('id-ID',{maximumFractionDigits:1})+'%',x>=100?'good':x>=80?'warn':'bad',(x.toFixed(1)).replace('.',',')+'%']}
  if(t==='f')return [v?'✓ Ya':'✗ Tidak',v?'good':'bad',v?'Ya':'Tidak'];
@@ -852,7 +855,7 @@ function piSE(r){const d=r.det||{},R=r.r3||{},i3=r.i3||[],A=k=>(R[k]||[]),G=k=>d
   kpP:A('kpb')[0],kpA:A('kpb')[1],kpS:i3[3],paP:A('part')[0],paA:A('part')[1],paS:i3[4],oiP:A('oil')[0],oiA:A('oil')[1],oiS:i3[5],
   saP:G(6).p,saC:G(6).c,saF:G(6).full,saS:i3[6],piP:G(7).p,piC:G(7).c,piF:G(7).full,piS:i3[7],meP:G(8).p,meC:G(8).c,meF:G(8).full,meS:i3[8],
   icP:G(9).p,icC:G(9).c,icF:G(9).full,icS:i3[9],lcF:G(10).full,lcP:G(10).p,lcC:G(10).c,lcS:i3[10],trS:i3[11],
-  gmO:G(12).ok!=null?G(12).ok/3:null,gmN:G(12).cnt!=null?G(12).cnt/3:null,gmS:i3[12],bdY:G(13).sum!=null?G(13).sum/3:null,bdN:G(13).cnt!=null?G(13).cnt/3:null,bdS:i3[13],clD:d[1],saD:d[6],piD:d[7],meD:d[8],icD:d[9],lcD:d[10]}}
+  gmO:G(12).ok!=null?G(12).ok/3:null,gmD:G(12).n!=null?G(12).n/3:null,gmN:G(12).cnt!=null?G(12).cnt/3:null,gmS:i3[12],bdY:G(13).sum!=null?G(13).sum/3:null,bdN:G(13).cnt!=null?G(13).cnt/3:null,bdS:i3[13],clD:d[1],saD:d[6],piD:d[7],meD:d[8],icD:d[9],lcD:d[10]}}
 /* satu AHASS → bentuk baris yang sama dengan SE/MD (populasi 1 AHASS) */
 /* produktivitas pit/mekanik per kuartal = rata-rata bulanan (UE aktual ÷ jumlah unit ÷ hari kerja) */
 function piProd(a){const v=a.v||{},hk=D.hk||[],qn=+QN[1]+(+QN.slice(-2)-26)*4,b6=(qn-1)*3+1;
@@ -864,7 +867,7 @@ function piAH(a){const iq=a.q[QN],p=iq.p||[],sc=iq.s||{},it=sc.it||[],f=(v)=>v==
   kpP:sc.kp&&sc.kp[0],kpA:sc.kp&&sc.kp[1],kpS:it[3],paP:sc.pa&&sc.pa[0],paA:sc.pa&&sc.pa[1],paS:it[4],oiP:sc.oi&&sc.oi[0],oiA:sc.oi&&sc.oi[1],oiS:it[5],
   saP:f(p[15]),saC:f(p[6]),saF:1,saVP:p[29],saVC:p[30],saS:it[6],piP:f(p[18]),piC:f(p[7]),piF:1,piS:it[7],meP:f(p[19]),meC:f(p[8]),meF:1,meS:it[8],
   icP:f(p[16]),icC:f(p[9]),icF:1,icUP:p[31],icUC:p[32],icKP:p[33],icKC:p[34],icS:it[9],lcF:lc,lcP:lc?f(p[17]):null,lcC:lc?f(p[10]):null,lcVP:lc?p[35]:null,lcVC:lc?p[36]:null,lcS:it[10],trS:it[11],
-  trK:iq.k||[],...piProd(a),bdM:(()=>{const qn=+QN[1]+(+QN.slice(-2)-26)*4,b6=(qn-1)*3+1,bv=a.v&&a.v.bed;return [0,1,2].map(i=>bv?bv[b6-1+i]:null)})(),gmO:sc.gm==null?null:sc.gm,gmN:sc.gm==null?null:1,gmS:it[12],bdY:typeof p[13]==='number'?p[13]:null,bdN:1,bdS:it[13]}}
+  trK:iq.k||[],...piProd(a),bdM:(()=>{const qn=+QN[1]+(+QN.slice(-2)-26)*4,b6=(qn-1)*3+1,bv=a.v&&a.v.bed;return [1,2].map(i=>bv?bv[b6-1+i]:null)})(),gmO:sc.gm==null?null:sc.gm,gmN:sc.gm==null?null:1,gmS:it[12],bdY:typeof p[13]==='number'?p[13]:null,bdN:1,bdS:it[13]}}
 function piMD(l){const o={md:l[0].md,nSE:l.length},sum=k=>l.some(x=>x[k]!=null)?l.reduce((t,x)=>t+(x[k]||0),0):null,avg=k=>mean(l.map(x=>x[k]));
  for(const k of Object.keys(l[0]))if(!['se','md','a'].includes(k))o[k]=/S$/.test(k)||k==='tot'||k==='nms'?avg(k):sum(k);return o}
 const piRb=()=>{const v=(D.param&&D.param.sales)||100000;return v>=1000?nf(v/1000)+'rb':nf(v)};
@@ -879,15 +882,15 @@ function piKol(lv){
   {i:3,t:'UE KPB',c:[['Plan',r=>r.kpP,'n'],['Aktual',r=>r.kpA,'n'],['%Ach',r=>r.kpP?r.kpA/r.kpP:null,'pa'],sc('kpS')]},
   {i:4,t:'Revenue Part',c:[['Plan',r=>r.paP,'rp'],['Aktual',r=>r.paA,'rp'],['%Ach',r=>r.paP?r.paA/r.paP:null,'pa'],sc('paS')]},
   {i:5,t:'Revenue Oli',c:[['Plan',r=>r.oiP,'rp'],['Aktual',r=>r.oiA,'rp'],['%Ach',r=>r.oiP?r.oiA/r.oiP:null,'pa'],sc('oiS')]},
-  lv==='ahass'?{i:6,t:'Sales Ability',c:[[`Rev/UE ${qa}`,r=>r.saVP,'rp'],[`Rev/UE ${qb}`,r=>r.saVC,'rp'],['Sales Ability',r=>r.saC==null?null:r.saC?'≥ '+piRb():'Tidak','ca'],sc('saS')]}:gp(6,'Sales Ability','sa'),...(lv==='ahass'?[['pi',7,'Produktivitas Pit (Cluster Pit)','Pit'],['me',8,'Produktivitas Mekanik (Cluster Mek)','Mekanik']].map(([a,i,t,nm])=>{const lo=(D.param&&D.param.pmin)||8,hi=(D.param&&D.param.pmax)||10,ok=v=>v==null?null:v>=lo&&v<hi?'OK':'NOT OK';return {i,t,c:[[`Produktivitas ${qa}`,r=>r[a+'VP'],'c'],[`Produktivitas ${qb}`,r=>r[a+'VC'],'c'],[`Prod ${nm} ${qa} Kriteria ${lo}-${hi}`,r=>ok(r[a+'VP']),'yt'],[`Prod ${nm} ${qb} Kriteria ${lo}-${hi}`,r=>ok(r[a+'VC']),'yt']]}}):[gp(7,'Produktivitas Pit (Cluster Pit)','pi',0,m2,m3),gp(8,'Produktivitas Mekanik (Cluster Mek)','me',0,m2,m3)]),
+  lv==='ahass'?{i:6,t:'Sales Ability',c:[[`Rev/UE ${qa}`,r=>r.saVP,'rp'],[`Rev/UE ${qb}`,r=>r.saVC,'rp'],['Sales Ability',r=>r.saC==null?null:r.saC?'≥ '+piRb():'Tidak','ca'],sc('saS')]}:gp(6,'Sales Ability','sa'),...(lv==='ahass'?[['pi',7,'Produktivitas Pit (Cluster Pit)','Pit'],['me',8,'Produktivitas Mekanik (Cluster Mek)','Mekanik']].map(([a,i,t,nm])=>{const lo=(D.param&&D.param.pmin)||8,hi=(D.param&&D.param.pmax)||10,ok=v=>v==null?null:v>=lo&&v<hi?'OK':'NOT OK';return {i,t,c:[[`Produktivitas ${qa}`,r=>r[a+'VP'],'c'],[`Produktivitas ${qb}`,r=>r[a+'VC'],'c'],[`Prod ${nm} ${qa} Kriteria ≥${lo} & <${hi}`,r=>ok(r[a+'VP']),'yt'],[`Prod ${nm} ${qb} Kriteria ≥${lo} & <${hi}`,r=>ok(r[a+'VC']),'yt']]}}):[gp(7,'Produktivitas Pit (Cluster Pit)','pi',0,m2,m3),gp(8,'Produktivitas Mekanik (Cluster Mek)','me',0,m2,m3)]),
   lv==='ahass'?{i:9,t:'UE ICPD (kontribusi ≥ '+pct(D.param&&D.param.icpd,0)+')',c:[[`UE ICPD ${qa}`,r=>r.icUP,'n'],[`UE ICPD ${qb}`,r=>r.icUC,'n'],[`Kontribusi ${qa}`,r=>r.icKP,'p'],[`Kontribusi ${qb}`,r=>r.icKC,'p'],[`Growth Kontribusi (${qb} − ${qa})`,r=>r.icKP==null||r.icKC==null?null:r.icKC-r.icKP,'g'],['Kontribusi ≥ '+pct(D.param&&D.param.icpd,0),r=>r.icC==null?null:r.icC?'Achieved':'Tidak','yt'],sc('icS')]}:gp(9,'UE ICPD (kontribusi ≥ '+pct(D.param&&D.param.icpd,0)+')','ic'),
   lv==='ahass'?{i:10,t:'LCR',c:[['AHASS LCR',r=>r.lcF?'Yes':'Tidak','yt'],[`Produktivitas ${qa}`,r=>r.lcVP,'c'],[`Produktivitas ${qb}`,r=>r.lcVC,'c'],[`Apakah Prod ≥ 3 ${qa}`,r=>r.lcP==null?null:r.lcP?'Yes':'Tidak','yt'],[`Apakah Prod ≥ 3 ${qb}`,r=>r.lcC==null?null:r.lcC?'Yes':'Tidak','yt'],sc('lcS')]}:
   {i:10,t:'LCR',c:[['#AHASS LCR',r=>r.lcF,'c'],[`Prod ≥ 3 ${qa}`,r=>r.lcP,'c'],[`Prod ≥ 3 ${qb}`,r=>r.lcC,'c'],['Growth',r=>piG(r.lcP,r.lcC),'g'],['%AHASS Prod ≥ 3',r=>r.lcF?r.lcC/r.lcF:null,'p'],sc('lcS')]},
   lv==='ahass'?{i:11,t:'Mech Trained',c:[['TTL 2',r=>r.trK[1],'cv'],['TTL 3',r=>r.trK[2],'cv'],['Untrained',r=>r.trK[0],'cv'],sc('trS')]}:{i:11,t:'Mech Trained',c:[sc('trS')]},
   lv==='ahass'?{i:12,t:'GMB',c:[['Nilai GMB',r=>r.trK[3],'cv'],['Ach ≥ Target',r=>r.gmO==null?null:r.gmO?'Yes':'Tidak','yt'],sc('gmS')]}:
-  {i:12,t:'GMB',c:[['#AHASS memenuhi',r=>r.gmO,'c'],['Porsi',r=>r.gmN?r.gmO/r.gmN:null,'p'],sc('gmS')]},
-  lv==='ahass'?{i:13,t:'Bedah AHASS',c:[...[0,1,2].map(i=>[`Bedah ${NBY(b6-1+i)}`,r=>r.bdM[i],'cv']),sc('bdS')]}:
-  {i:13,t:'Bedah AHASS',c:[['% AHASS bedah',r=>r.bdN?r.bdY/r.bdN:null,'p'],sc('bdS')]}].filter(g=>itemAda(g.i)).map(g=>lv==='ahass'?{...g,c:g.c.filter(c=>!c[3])}:g).filter(g=>g.c.length)}
+  {i:12,t:'GMB',c:[['#AHASS dinilai GMB',r=>r.gmD,'c'],['Σ skor GMB AHASS',r=>r.gmD&&r.gmS!=null?r.gmS*r.gmD:null,'c'],sc('gmS')]},
+  lv==='ahass'?{i:13,t:'Bedah AHASS',c:[...[1,2].map((i,j)=>[`Bedah ${NBY(b6-1+i)}`,r=>r.bdM[j],'cv']),[`Rata-rata ${NBY(b6)}–${NBY(b6+1)}`,r=>r.bdM.some(v=>typeof v==='number')?r.bdM.filter(v=>typeof v==='number').reduce((t,v)=>t+v,0)/r.bdM.filter(v=>typeof v==='number').length:null,'p'],sc('bdS')]}:
+  {i:13,t:'Bedah AHASS',c:[['#AHASS',r=>r.bdN,'c'],['Σ skor bedah AHASS',r=>r.bdN&&r.bdS!=null?r.bdS*r.bdN:null,'c'],sc('bdS')]}].filter(g=>itemAda(g.i)).map(g=>lv==='ahass'?{...g,c:g.c.filter(c=>!c[3])}:g).filter(g=>g.c.length)}
 function piData(){
  const lv=S.pi.lv,pool=L.filter(r=>S.reg===''||r.reg===+S.reg);
  if(S.pi.gmd!==S.md){S.pi.gmd=S.md;S.pi.md=S.md!==''?D.md[+S.md]:'';S.pi.se=''}
@@ -962,8 +965,8 @@ function piRumus(i,cj){
  else if(i===10){cnt=`#AHASS LCR = AHASS yang ditandai LCR. Prod ≥ 3 = AHASS LCR dengan produktivitas ≥ ${prm.lcrMin||3} FT-FR per hari (Σ 3 bulan ÷ ${prm.lcrHari||75} hari).`;skor=`<span class="f">%AHASS Prod ≥ 3 = Prod ≥ 3 ${QN} ÷ #AHASS LCR</span><br><span class="f">Score = %AHASS Prod ≥ 3 × 100</span> (maks 100)`}
  else if(i===11){skor=`Per AHASS: <span class="f">50% × skor mekanik belum training + 50% × skor porsi TTL 2+3</span>; Score ${lv==='ahass'?'AHASS':'SE'} = rata-rata AHASS yang datanya lengkap.`;
   tb=tabelTru(T.TRU)+tabel(T.TTL,pc,'Skor porsi TTL 2+3','')}
- else if(i===12){skor=pctM?`<span class="f">Porsi = #AHASS memenuhi ÷ jumlah AHASS</span><br><span class="f">Score = Porsi × 100</span>. Memenuhi = rating GMB ≥ batas (2027: H123 ${prm.gmb27&&prm.gmb27.H123!=null?nf(prm.gmb27.H123,1):'—'}, H23 ${prm.gmb27&&prm.gmb27.H23!=null?nf(prm.gmb27.H23,1):'—'}; 2026: tier tertinggi tabel GMB).`:`Score = rata-rata skor tier rating GMB.`;tb=tabel(T.GMB,v=>nf(v,1),'Tabel skor rating GMB','')}
- else if(i===13){skor=pctM?`<span class="f">% AHASS bedah = rata-rata 3 bulan dari nilai bedah per AHASS</span><br><span class="f">Score = % AHASS bedah × 100</span>`:`Score = rata-rata skor tier bedah.`;if(!pctM)tb=tabel(T.BED,v=>nf(v,2),'Tabel skor bedah','')}
+ else if(i===12){skor=`Skor GMB per AHASS = tier rating GMB (tabel di bawah).<br><span class="f">Score SE = AVERAGEIF skor GMB AHASS</span> (hanya AHASS yang punya data GMB; rata-rata 3 bulan kuartal).`;tb=tabel(T.GMB,v=>nf(v,1),'Tabel skor rating GMB','')}
+ else if(i===13){skor=`Bedah dinilai 2 bulan terakhir kuartal (contoh Q2: Mei dan Juni). Skor bedah per AHASS = tier dari rata-rata nilai bedah 2 bulan itu (tabel di bawah).<br><span class="f">Score SE = AVERAGEIF skor bedah AHASS</span>`;tb=tabel(T.BED,v=>nf(v,2),'Tabel skor bedah','')}
  const def2=k=>/^Score$/.test(k)?'lihat Rumus Score di bawah.':k==='Deviasi'&&lv==='ahass'?'<span class="f">|100% − (Σ UE Sistem (NMS) ÷ Σ UE Aktual)|</span>, Σ 3 bulan kuartal itu.':k==='UE'?'Aktual UE Total (Σ 3 bulan), sama dengan kolom Aktual di UE Total. Di level SE/MD, perhitungan deviasi hanya memakai AHASS yang tidak dikecualikan.':k==='UE Sistem (NMS)'?'Σ kolom <b>UE Sistem (NMS)</b> di Data_AHASS, 3 bulan (AHASS yang dikecualikan dari penilaian NMS tidak ikut dijumlah di level SE/MD). Deviasi = <span class="f">|100% − Σ UE Sistem (NMS) ÷ Σ UE Aktual|</span> dari total 3 bulan.':/^%Ach /.test(k)?'<span class="f">Σ aktual UE 3 bulan ÷ Σ plan UE 3 bulan</span> AHASS ini pada kuartal itu.':/^Rev\/UE /.test(k)?'<span class="f">(Σ revenue Part + Σ revenue Oli 3 bulan) ÷ Σ UE aktual 3 bulan</span> AHASS ini pada kuartal itu.':k==='Sales Ability'?'<b>≥ '+piRb()+'</b> bila Rev/UE '+QN+' ≥ Rp '+nf((D.param&&D.param.sales)||100000)+' (dihitung 1), selain itu <b>Tidak</b> (0).':k==='Cluster Ach'?'<b>Ach ≥ 100%</b> bila %Ach '+QN+' ≥ 100% (dihitung 1), selain itu <b>Not Achieved 100%</b> (0). Plan = 0 dan aktual &gt; 0 dihitung Ach; plan dan aktual = 0 dihitung Not Achieved.':/^UE ICPD /.test(k)?'Σ UE ICPD 3 bulan AHASS ini pada kuartal itu.':/^Kontribusi Q/.test(k)?'<span class="f">Σ UE ICPD ÷ Σ UE aktual</span> 3 bulan pada kuartal itu.':/^Growth Q.* vs /.test(k)&&i===1?'<span class="f">%Ach '+QN+' ÷ %Ach kuartal lalu − 1</span>.':/^Growth Kontribusi/.test(k)?'<span class="f">Kontribusi '+QN+' − Kontribusi kuartal lalu</span> (selisih poin persen).':/^Kontribusi ≥/.test(k)?'<b>Achieved</b> bila kontribusi ICPD '+QN+' ≥ batas, selain itu <b>Tidak</b>.':/^Bedah /.test(k)?'1 = AHASS ini melakukan bedah (pengecatan/pembersihan tampak depan) di bulan itu, 0 = tidak; sumber Motion.':k==='TTL 2'||k==='TTL 3'?'jumlah mekanik bersertifikat '+k+' di AHASS ini (data kuartalan).':k==='Untrained'?'jumlah mekanik yang belum training di AHASS ini (data kuartalan).':k==='Nilai GMB'?'rating Google My Business AHASS ini (data kuartalan).':k==='Ach ≥ Target'?'<b>Yes</b> bila rating GMB AHASS ini memenuhi target, selain itu <b>Tidak</b>.':/^Produktivitas Q/.test(k)&&(i===7||i===8)?'Rata-rata 3 bulan dari <span class="f">UE aktual ÷ jumlah '+(i===7?'pit':'mekanik')+' ÷ hari kerja</span> AHASS ini pada kuartal itu.':/^Prod .* Kriteria/.test(k)?'<b>OK</b> bila produktivitas kuartal itu (kolom Produktivitas) di rentang '+((D.param&&D.param.pmin)||8)+' s.d. &lt; '+((D.param&&D.param.pmax)||10)+', selain itu <b>NOT OK</b>. Catatan: skor resmi menilai per bulan (bulan ke-2 vs bulan ke-3 kuartal).':/^Produktivitas Q/.test(k)?'Produktivitas LCR per hari: <span class="f">Σ unit LCR 3 bulan ÷ '+((D.param&&D.param.lcrHari)||75)+' hari</span> pada kuartal itu. Kosong bila bukan AHASS LCR.':k==='AHASS LCR'?'<b>Yes</b> bila AHASS ini ditandai AHASS LCR, selain itu <b>Tidak</b> (item LCR tidak dinilai untuk AHASS ini).':/^Apakah Prod ≥ 3/.test(k)?'<b>Yes</b> bila produktivitas LCR AHASS ini ≥ '+((D.param&&D.param.lcrMin)||3)+' per hari pada kuartal itu, selain itu <b>Tidak</b>. Kosong bila bukan AHASS LCR.':k==='#AHASS LCR'?'jumlah AHASS yang ditandai LCR.':/^Prod ≥ 3/.test(k)?'jumlah AHASS LCR dengan produktivitas LCR ≥ '+(prm.lcrMin||3)+' per hari pada kuartal itu.':k==='%AHASS Prod ≥ 3'?'<span class="f">Prod ≥ 3 '+QN+' ÷ #AHASS LCR</span>':k==='#AHASS memenuhi'?'jumlah AHASS dengan rating GMB memenuhi batas.':k==='% AHASS bedah'?'<span class="f">rata-rata 3 bulan nilai bedah ÷ jumlah AHASS</span>':'';
  const lst=kol.map((k,j)=>{const d=def[k]||def2(k);return `<li class="${j===cj?'on':''}"><b>${k}</b>${d?': '+d:''}</li>`}).join('');
  $('pi-pop-isi').innerHTML=`<h3 id="pi-pop-h">${t[0]} <span class="na" style="font-size:13px;font-weight:600">· bobot ${t[2]}</span></h3>

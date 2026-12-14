@@ -554,7 +554,8 @@ function bangun(raw,opsiUji){
   /* Bedah: % AHASS = rata-rata 3 bulan nilai bedah per AHASS (aturan 4 Des 2026); skor tier (rumus lama) tetap bln 2-3 */
   const bv=[Vn(x,C.bed,b6+1),Vn(x,C.bed,b6+2)].filter(v=>v!=null);
   o.bedL=[0,1,2].reduce((t,i)=>{const v=Vn(x,C.bed,b6+i);return t+(v==null?0:v)},0)/3;
-  o.bedS=bv.length?lookup(bv.reduce((s,v)=>s+v,0)/bv.length,TB.BED):0;
+  o.bed2=bv.length?bv.reduce((s,v)=>s+v,0)/bv.length:0; /* bedah dinilai 2 bulan terakhir kuartal (Q2: Mei & Jun) */
+  o.bedS=lookup(o.bed2,TB.BED);
   /* item baru (hanya bulan 2027) */
   o.baru=[[C.b1p,C.b1a],[C.b2p,C.b2a],[C.b3p,C.b3a]].map(([cp_,ca])=>({p:[0,1,2].map(i=>b6+i<=12?0:V(x,cp_,b6+i)),a:[0,1,2].map(i=>b6+i<=12?0:V(x,ca,b6+i))}));
   return o;
@@ -617,13 +618,13 @@ function bangun(raw,opsiUji){
     gp(saP,saC,saC/F,F,TB.PU), gp(pi2,pi3,pi3/F,F,TB.PU), gp(me2,me3,me3/F,F,TB.PU), gp(icP,icC,icC/F,F,TB.PU),
     lcPo==null?null:(pct?Math.min(100,100*lcPo):gp(lcP,lcC,lcPo,lcA,TB.PU)),
     trN?trS/trN:null,
-    pct?(gmN?100*each(o=>o.gmbL)/cnt:null):(gmN?gmS/gmN:null),
-    pct?100*each(o=>o.bedL)/cnt:each(o=>o.bedS)/cnt];
+    gmN?gmS/gmN:null, /* GMB & Bedah: AVERAGEIF skor AHASS (Hitung AI / AJ), apa pun metodenya */
+    each(o=>o.bedS)/cnt];
    /* rincian komponen skor per item (untuk halaman Penilaian per Item) */
    const gpD=(prev,cur,porsi,full,tbl)=>{if(porsi==null)return null;const o={p:prev,c:cur,full,po:porsi};if(prev===0&&cur===0){o.x='nol';return o}if(P15(cur)===P15(full)){o.x='penuh';return o}
     o.g=prev===0?1:cur/prev-1;o.sg=o.g<=0?0:lookup(o.g,TB.GR);o.sp=porsi<=0?0:lookup(porsi,tbl);return o};
    const det={1:gpD(K_,L_,clPo,F,TB.PCL),2:{dev,ue:nU,nms:nN},6:gpD(saP,saC,saC/F,F,TB.PU),7:gpD(pi2,pi3,pi3/F,F,TB.PU),8:gpD(me2,me3,me3/F,F,TB.PU),9:gpD(icP,icC,icC/F,F,TB.PU),
-    10:pct?{p:lcP,c:lcC,full:lcA,po:lcPo,pct:1}:gpD(lcP,lcC,lcPo,lcA,TB.PU),11:{n:trN,cnt},12:{n:gmN,ok:each(o=>o.gmbL),cnt,pct},13:{cnt,pct,sum:each(o=>o.bedL)}};
+    10:pct?{p:lcP,c:lcC,full:lcA,po:lcPo,pct:1}:gpD(lcP,lcC,lcPo,lcA,TB.PU),11:{n:trN,cnt},12:{n:gmN,ok:each(o=>o.gmbL),cnt,pct,avg:1},13:{cnt,pct,sum:each(o=>o.bedL),avg:1}};
    /* item baru 1-3 (dihitung bila bobot tahun ini > 0) */
    const baru=[0,1,2].map(n=>{if(!(th.wb[n]>0))return null;
     let pl,ac;if(baruCara[n]){pl=F;ac=cntIf((o,j)=>o.baru[n].a[j]>=baruBatas[n])/3}else{pl=each((o,j)=>o.baru[n].p[j]);ac=each((o,j)=>o.baru[n].a[j])}
@@ -661,7 +662,7 @@ function bangun(raw,opsiUji){
   const qv={};for(const q of qs){const y=q<=4?0:1,b8=(q-1)%4+1,row=y?x.r7:x.r,o=perQ[q].H[i];
    const sm=f=>f.reduce((t,v)=>t+v,0),rasio=(a_,p_)=>p_>0?a_/p_:null,ua=sm(o.uea);
    const pv=[rasio(ua,sm(o.uep)),o.clC,o.excl!==0?'excl':(ua>0&&sm(o.nms)>0?Math.abs(1-sm(o.nms)/ua):null),rasio(sm(o.kpba),sm(o.kpbp)),rasio(sm(o.parta),sm(o.partp)),rasio(sm(o.oila),sm(o.oilp)),
-    o.saC,o.pit3,o.mek3,o.icC,o.lcF?o.lcC:'nonlcr',o.tr,o.gmb,o.bedL];
+    o.saC,o.pit3,o.mek3,o.icC,o.lcF?o.lcC:'nonlcr',o.tr,o.gmb,o.bed2];
    const b6=(q-1)*3+1,icS=[0,1,2].reduce((t,i)=>t+V(x,C.icpd,b6+i),0);
    pv.push(o.clP,o.saP,o.icP,o.lcP,o.pit2,o.mek2,o.gmbL,sm(o.uep),ua,icS,x.lcrF[y],o.achP,o.achC,ua,sm(o.nms),o.saVP,o.saVC,o.icUP,o.icUC,o.icKP,o.icKC,o.lcVP,o.lcVC); /* 35,36: produktivitas LCR per hari kuartal lalu/ini;  31-34: UE ICPD & kontribusi kuartal lalu/ini;  29,30: revenue (part+oli) per UE kuartal lalu/ini */ /* 27,28: Σ UE & Σ UE NMS (null bila dikecualikan) */ /* 25,26: %Ach UE AHASS kuartal lalu/ini */ /* 14..24: flag kuartal lalu/bln-2, GMB memenuhi, Σ plan/aktual UE, Σ ICPD, AHASS LCR */
    /* skor item per AHASS (rumus sama dengan level SE, dengan 1 AHASS = populasi 1) */
@@ -671,7 +672,7 @@ function bangun(raw,opsiUji){
    const ai=[sk(rr(ua,sm(o.uep))),g1(o.clP,o.clC,TB.PCL),nD==null?null:lookup(nD,TB.NMS),sk(rr(sm(o.kpba),sm(o.kpbp))),sk(rr(sm(o.parta),sm(o.partp))),sk(rr(sm(o.oila),sm(o.oilp))),
     g1(o.saP,o.saC,TB.PU),g1(o.pit2,o.pit3,TB.PU),g1(o.mek2,o.mek3,TB.PU),g1(o.icP,o.icC,TB.PU),
     !o.lcF?null:(pctA?Math.min(100,100*o.lcC):g1(o.lcP,o.lcC,TB.PU)),o.tr!=null&&o.tr>=0?o.tr:null,
-    o.gmb==null?null:(pctA?100*o.gmbL:o.gmb),pctA?100*o.bedL:o.bedS];
+    o.gmb==null?null:o.gmb,o.bedS];
    const W=TH[y].w,tot=r6(ai.reduce((t,v,i2)=>t+(v||0)*W[i2],0)/100);
    const sc={it:ai,tot,dev:o.excl!==0?'excl':nD,kp:[sm(o.kpbp),sm(o.kpba)],pa:[sm(o.partp),sm(o.parta)],oi:[sm(o.oilp),sm(o.oila)],gm:o.gmb==null?null:o.gmbL};
    qv[qLabel(q)]={st:o.st,se:o.hold,p:pv,s:sc,k:['ut','t2','t3','gmb'].map(c=>{const z=row?row[C[c]+b8-1]:'';return z==null||txt(z)===''?null:(typeof z==='number'?z:txt(z))})}}
