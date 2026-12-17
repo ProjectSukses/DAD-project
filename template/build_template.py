@@ -5,7 +5,7 @@ from openpyxl.utils import get_column_letter as L
 from openpyxl.worksheet.datavalidation import DataValidation
 import os,re
 HERE=os.path.dirname(os.path.abspath(__file__))
-HTML=os.path.join(HERE,'..','dashboard','mapping-performance-se-main-dealer.html')
+HTML=os.path.join(HERE,'..','dashboard','mapping-se.html')
 OUT=os.path.join(HERE,'DAD_template_data_dashboard.xlsx')
 D=json.loads(re.search(r'const DATA=(\{.*?\});\n',open(HTML,encoding='utf-8').read(),re.S).group(1))
 DR=4                      # baris data pertama di semua sheet data

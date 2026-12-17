@@ -1,4 +1,4 @@
-"""Membuat versi login dari dashboard/mapping-performance-se-main-dealer.html:
+"""Membuat versi login dari dashboard/mapping-se.html:
   public/index.html            → Vercel (server: api/rpc.js)
   apps-script/Index.html, Code.gs → Google Apps Script (server: apps-script/tambahan/server.gs)
 Jalankan ulang setiap kali dashboard/*.html, dashboard/sheet-data.js atau akses/* diubah:  python3 build.py"""
@@ -7,7 +7,7 @@ H=os.path.dirname(os.path.abspath(__file__))
 baca=lambda *p:open(os.path.join(H,*p),encoding='utf-8').read()
 def tulis(isi,*p):
     f=os.path.join(H,*p);os.makedirs(os.path.dirname(f),exist_ok=True);open(f,'w',encoding='utf-8').write(isi);print(os.path.join(*p),len(isi),'byte')
-ASLI=baca('dashboard','mapping-performance-se-main-dealer.html');JS=baca('dashboard','sheet-data.js')
+ASLI=baca('dashboard','mapping-se.html');JS=baca('dashboard','sheet-data.js')
 
 def halaman(target):
     html=ASLI
