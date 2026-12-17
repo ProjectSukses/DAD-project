@@ -87,6 +87,7 @@ tr.grup td{font-weight:700;border-top:2px solid var(--line);background:var(--dum
 .ck-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;margin:8px 0}.ck-bar label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--muted)}.ck-bar select,.ck-bar input[type=search]{font:inherit;font-size:13.5px;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-width:220px}
 .ck-bar label[hidden]{display:none}.ck-bar label.ck-cb{flex-direction:row;align-items:center;gap:6px;font-weight:600;color:var(--ink);font-size:13px;padding-bottom:8px}.ck-btn{font:inherit;font-size:13px;font-weight:700;padding:7px 12px;border:1px solid var(--brand);border-radius:6px;background:var(--bg);color:var(--brand);cursor:pointer}
 #ck-tb thead th{position:sticky;top:0;background:var(--panel);z-index:1}
+#ck-tb th:not(.l),#ck-tb td:not(.l){text-align:center}#ck-tb th.g,#ck-tb td.g1{border-left:2px solid var(--muted)}#ck-tb thead tr:first-child th.g[colspan]{text-align:center;background:var(--dummy,var(--panel));border-bottom:1px solid var(--muted)}
 :is(#pi-tb,#ck-tb) td.frz{position:sticky;z-index:2}:is(#pi-tb,#ck-tb) td.frz:not(.good):not(.warn):not(.bad){background:var(--bg)}:is(#pi-tb,#ck-tb) thead th.frz{position:sticky;z-index:4;background:var(--panel)}:is(#pi-tb,#ck-tb) .frz-e{box-shadow:inset -1px 0 0 var(--line),6px 0 6px -5px rgba(0,0,0,.25)}
 #pi-tb td.skc{text-align:center}#pi-tb .skd{display:flex;gap:6px;justify-content:center;margin-top:3px;font-weight:400}#pi-tb .skd span{display:flex;flex-direction:column;align-items:center;line-height:1.15}#pi-tb .skd b{font-size:11px;font-weight:600}#pi-tb .skd i{font-style:normal;font-size:9.5px;color:var(--muted,#6b7280);white-space:nowrap}
 #pi-tb th.pih{cursor:pointer}#pi-tb th.pih:hover{text-decoration:underline}#pi-tb .ii{font-weight:600;color:var(--accent)}
@@ -99,6 +100,7 @@ tr.on td{box-shadow:inset 0 2px 0 var(--ink),inset 0 -2px 0 var(--ink)}
 .ah-btn{all:unset;display:block;margin-top:2px;cursor:pointer;color:var(--brand);font-weight:600;font-size:12px}
 #tb-heat :is(th,td):not(:first-child){text-align:center}
 .rreg :is(th,td):not(.l){text-align:center}
+.tab.kosong>*:not(:first-child),.tab.kosong>:first-child>*:not(h2):not(p){display:none}
 .rr-cfg{margin-bottom:10px}.rr-cfg-h{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:8px;font-size:13.5px}.rr-cfg-h .na{font-size:12.5px}.rr-slots{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}.rr-slot{display:flex;align-items:center;gap:6px}.rr-slot select{padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600}.rr-slot input{width:70px;font-weight:700;border:2px solid var(--brand);border-radius:8px;padding:5px 8px}.rr-slot input:disabled{opacity:.45;border-color:var(--line)}.rr-tot{font-size:13px;font-weight:700}.rr-tot.ok{color:#1a7f37}.rr-tot.no{color:#b42318}.rr-reset{font-size:12.5px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .rreg .rr-w{color:var(--muted)}
 .rr-hd{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 16px;margin-bottom:8px}.rr-hd h3{margin:0 auto 0 0}.rr-q{flex-direction:row;align-items:center;gap:8px;color:var(--ink);font-size:13px}.rr-q input{width:80px;font-weight:700;border:2px solid var(--brand);border-radius:8px;padding:5px 8px}.rr-note{font-size:12.5px;color:var(--brand);font-weight:600}
@@ -355,7 +357,7 @@ const ITEMS=[
  ['Cluster Pit Productivity','Pit',5,3,'AHASS dengan UE ÷ pit ÷ hari kerja ≥8 dan <10, bulan ke-3 dibanding bulan ke-2','Sama dengan Sales Ability'],
  ['Cluster Mech Productivity','Mek',5,3,'AHASS dengan UE ÷ mekanik ÷ hari kerja ≥8 dan <10, bulan ke-3 dibanding bulan ke-2','Sama dengan Sales Ability'],
  ['ICPD','ICPD',5,4,'%Gr #AHASS dengan kontribusi ICPD > 10% dari UE','Sama dengan Sales Ability'],
- ['AHASS Productivity LCR','LCR',15,5,'%AHASS dengan produktivitas LCR ≥ 3 FT-FR per hari (Σ 3 bulan ÷ 75 hari); tag NEW, "Penilaian Individu"; sumber WOS','Skor = % AHASS yang memenuhi × 100 (maks 100)'],
+ ['AHASS Productivity LCR','LCR',15,5,'%AHASS dengan produktivitas LCR ≥ 3 FT-FR per hari (Σ 3 bulan ÷ 75 hari); tag NEW, "Penilaian Individu"; sumber WOS','Skor = 10/15 × (30% × nilai growth + 70% × nilai %AHASS Prod ≥ 3) + 5/15 × Score AHASS LCR (tier #AHASS LCR ÷ Jml AHASS: ≤50% 25, ≤75% 50, ≤95% 75, ≤100% 100); bagian growth & %AHASS: %AHASS = 100% → 100, growth kosong & %AHASS 0 → 0'],
  ['Mech Trained','Training',3,2,'%Untrained dan TTL 2&3 ≥ 50% dari total mekanik','Per AHASS: 50% skor mekanik belum training + 50% skor porsi TTL 2+3'],
  ['GMB','GMB',6,2,'Rating Google My Business tiap AHASS diberi skor sesuai tabel GMB','Skor = rata-rata skor GMB AHASS (AVERAGEIF, hanya AHASS yang punya data GMB)'],
  ['Bedah AHASS','Bedah',6,2,'AHASS yang melakukan aktivitas pengecatan atau pembersihan tampak depan; sumber Motion','Skor = rata-rata skor bedah AHASS (AVERAGEIF); skor AHASS = tabel bedah dari rata-rata bedah 2 bulan terakhir kuartal (Q2: Mei & Jun)']];
@@ -508,7 +510,11 @@ function hitungM(){
 }
 
 /* ---------- Executive Summary ---------- */
+/* bila tidak ada SE dengan Overall Score lengkap di kuartal ini: jelaskan item mana yang kosong */
+function kosongMsg(){const kos=ITEMS.map((t,i)=>i).filter(i=>itemAda(i)&&L.length&&L.every(r=>!r.i3||r.i3[i]==null));
+ return `<div class="panel" style="border-left:5px solid var(--warn)"><b>Belum ada SE dengan Overall Score lengkap di ${esc(QN)}.</b> Overall Score hanya dihitung bila semua item berbobot punya nilai.${kos.length?` Item yang kosong untuk semua SE: <b>${kos.map(i=>esc(ITEMS[i][0])).join(', ')}</b>. Cek data di sheet Data_AHASS untuk kuartal ini (misalnya kolom plan bulan-bulan ${esc(QN)} yang masih kosong).`:''} Pilih kuartal lain di slicer Kuartal untuk melihat data yang lengkap.</div>`}
 function vRingkasan(){
+ if(!K.length){$('tiles').innerHTML=kosongMsg();$('insight').innerHTML='';$('exsum').innerHTML='';return}
  const sehat=K.filter(r=>kelas(r.s3)==='good').length,bawah=K.filter(r=>r.s3!=null&&kelas(r.s3)!=='good').length,prio=K.filter(r=>r.q==='Prioritas');
  const skor3=mean(K.map(r=>r.s3)),skor2=mean(K.map(r=>r.s2));
  $('tiles').innerHTML=tile(`Skor rata-rata SE ${QN}`,f1(skor3),`${qp()} ${f1(skor2)} · ${K.length} SE dinilai`)+tile(`Jml SE Overall Score ≥ ${S.th}`,sehat,pct(sehat/K.length,0)+' dari SE dinilai')+tile(`Jml SE Overall Score < ${S.th}`,bawah,pct(bawah/K.length,0)+' dari SE dinilai')+tile('SE kuadran Prioritas',QP?prio.length:'—',QP?'skor rendah dan menurun':'butuh kuartal pembanding')+tile('AHASS aktif dibina',nf(sum(K.map(r=>r.n))),`${D.md.length} Main Dealer`);
@@ -696,6 +702,7 @@ function fakta(r,i){
  }
 }
 function vProfil(){
+ $('t-profil').classList.toggle('kosong',!K.length);if(!K.length){$('es-judul').textContent='Profil SE';$('es-teks').innerHTML=kosongMsg();return}
  const DK=dalam(K).length?dalam(K):K,urut=[...DK].sort((u,v)=>u.mdn.localeCompare(v.mdn)||u.se.localeCompare(v.se,'id',{numeric:true}));
  if(!DK.some(r=>r.a===S.esSe))S.esSe=([...dalam(K)].filter(r=>r.q==='Prioritas').sort((u,v)=>u.s3-v.s3)[0]||[...dalam(K)].sort((u,v)=>u.s3-v.s3)[0]||K[0]).a;
  const k=K.find(r=>r.a===S.esSe),mdk=M.find(o=>o.md===k.md);
@@ -732,6 +739,7 @@ function vProfil(){
 
 /* ---------- Profil MD: gabungan SE di satu MD ---------- */
 function vProfilMd(){
+ $('t-profilmd').classList.toggle('kosong',!M.length);if(!M.length){$('pm-judul').textContent='Profil MD';$('pm-teks').innerHTML=kosongMsg();return}
  if(S.md!==S.pmMdLalu){S.pmMdLalu=S.md;if(S.md!=='')S.pmMd=+S.md}
  if(!M.some(o=>o.md===S.pmMd))S.pmMd=(S.md!==''&&M.some(o=>o.md===+S.md))?+S.md:([...M].sort((u,v)=>u.skor-v.skor)[0]||M[0]).md;
  const o=M.find(x=>x.md===S.pmMd),la=KA.filter(r=>r.md===o.md),c2=rataKat(la,'c2'),i2=rataIt(la,'i2');
@@ -823,9 +831,9 @@ function ckRender(){
  const hal=Math.min(S.ck.hal,Math.max(0,Math.ceil(rows.length/CK_HAL)-1));S.ck.hal=hal;
  const fix=['Main Dealer','No AHASS','Nama AHASS','Status','Nama SE'];
  let head,sel;
- if(pv){head=`<tr>${fix.map(t=>`<th class="l">${t}</th>`).join('')}${CKP.map(([t],i)=>`<th class="${i?'':'g'}" style="white-space:normal;min-width:78px">${t}</th>`).join('')}</tr>`;
-  sel=x=>x.sel.map((v,i)=>{const [h,c]=ckPv(CKP[i][1],v);return `<td class="${c}${i?'':' g1'}">${h}</td>`}).join('')}
- else{const grp=ks.map(k=>`<th class="g" colspan="3">${CK.find(x=>x[0]===k)[1]}</th>`).join('')+(pakaiQ?`<th class="g" colspan="4">Kuartalan (${QN})</th>`:'');
+ if(pv){head=`<tr>${fix.map(t=>`<th class="l">${t}</th>`).join('')}${CKP.map(([t],i)=>`<th class="g" style="white-space:normal;min-width:78px">${t}</th>`).join('')}</tr>`;
+  sel=x=>x.sel.map((v,i)=>{const [h,c]=ckPv(CKP[i][1],v);return `<td class="${c} g1">${h}</td>`}).join('')}
+ else{const grp=ks.map(k=>`<th class="g" colspan="3">${CK.find(x=>x[0]===k)[1]}<br><span class="na" style="font-weight:600;font-size:11.5px">${nmB(mm[0])} s.d. ${nmB(mm[mm.length-1])}</span></th>`).join('')+(pakaiQ?`<th class="g" colspan="4">Kuartalan (${QN})</th>`:'');
   const sub=ks.map(()=>mm.map((m,i)=>`<th${i?'':' class="g"'}>${nmB(m)}</th>`).join('')).join('')+(pakaiQ?CKQ.map((t,i)=>`<th${i?'':' class="g"'}>${t}</th>`).join(''):'');
   head=`<tr>${fix.map(t=>`<th class="l" rowspan="2">${t}</th>`).join('')}${grp}</tr><tr>${sub}</tr>`;
   sel=x=>x.sel.map((v,i)=>`<td class="${v===null?'ksg':''}${i%3===0&&i<ks.length*3||i===ks.length*3?' g1':''}">${v===undefined?'<span class="na">belum</span>':v===null?'':esc(ckNum(v))}</td>`).join('')}
@@ -834,6 +842,7 @@ function ckRender(){
   rows.slice(hal*CK_HAL,(hal+1)*CK_HAL).map(x=>`<tr><td class="l">${esc(x.a.md)}</td><td class="l">${esc(x.a.k)}</td><td class="l">${esc(x.a.n)}</td><td class="l">${esc(x.st)}</td><td class="l">${esc(x.se)}</td>${sel(x)}</tr>`).join('')+
   (rows.length?'':`<tr><td class="l na" colspan="${ncol}">Tidak ada AHASS yang cocok.</td></tr>`)+'</tbody></table>';
  freeze($('ck-tb'),3);
+ {const tr=$('ck-tb').querySelectorAll('thead tr');if(tr.length>1){const h=Math.max(0,tr[1].getBoundingClientRect().top-tr[0].getBoundingClientRect().top-1);tr[1].querySelectorAll('th').forEach(t=>t.style.top=h+'px')}} /* baris header ke-2 tetap terlihat saat scroll ke bawah */
  const nh=Math.ceil(rows.length/CK_HAL);
  $('ck-hal').innerHTML=nh>1?`<button type="button" data-ck-hal="${hal-1}"${hal?'':' disabled'}>‹ Sebelumnya</button><span>Halaman ${hal+1} dari ${nh}</span><button type="button" data-ck-hal="${hal+1}"${hal<nh-1?'':' disabled'}>Berikutnya ›</button>`:'';
 }
@@ -888,7 +897,7 @@ function piKol(lv){
   lv==='ahass'?{i:6,t:'Sales Ability',c:[[`Rev/UE ${qa}`,r=>r.saVP,'rp'],[`Rev/UE ${qb}`,r=>r.saVC,'rp'],['Sales Ability',r=>r.saC==null?null:r.saC?'≥ '+piRb():'Tidak','ca'],sc('saS')]}:gp(6,'Sales Ability','sa'),...(lv==='ahass'?[['pi',7,'Produktivitas Pit (Cluster Pit)','Pit'],['me',8,'Produktivitas Mekanik (Cluster Mek)','Mekanik']].map(([a,i,t,nm])=>{const lo=(D.param&&D.param.pmin)||8,hi=(D.param&&D.param.pmax)||10,ok=v=>v==null?null:v>=lo&&v<hi?'OK':'NOT OK';return {i,t,c:[[`Produktivitas ${qa}`,r=>r[a+'VP'],'c'],[`Produktivitas ${qb}`,r=>r[a+'VC'],'c'],[`Prod ${nm} ${qa} Kriteria ≥${lo} & <${hi}`,r=>ok(r[a+'VP']),'yt'],[`Prod ${nm} ${qb} Kriteria ≥${lo} & <${hi}`,r=>ok(r[a+'VC']),'yt']]}}):[gp(7,'Produktivitas Pit (Cluster Pit)','pi',0,m2,m3),gp(8,'Produktivitas Mekanik (Cluster Mek)','me',0,m2,m3)]),
   lv==='ahass'?{i:9,t:'UE ICPD (kontribusi ≥ '+pct(D.param&&D.param.icpd,0)+')',c:[[`UE ICPD ${qa}`,r=>r.icUP,'n'],[`UE ICPD ${qb}`,r=>r.icUC,'n'],[`Kontribusi ${qa}`,r=>r.icKP,'p'],[`Kontribusi ${qb}`,r=>r.icKC,'p'],[`Growth Kontribusi (${qb} − ${qa})`,r=>r.icKP==null||r.icKC==null?null:r.icKC-r.icKP,'g'],['Kontribusi ≥ '+pct(D.param&&D.param.icpd,0),r=>r.icC==null?null:r.icC?'Achieved':'Tidak','yt'],sc('icS')]}:gp(9,'UE ICPD (kontribusi ≥ '+pct(D.param&&D.param.icpd,0)+')','ic'),
   lv==='ahass'?{i:10,t:'LCR',c:[['AHASS LCR',r=>r.lcF?'Yes':'Tidak','yt'],[`Produktivitas ${qa}`,r=>r.lcVP,'c'],[`Produktivitas ${qb}`,r=>r.lcVC,'c'],[`Apakah Prod ≥ 3 ${qa}`,r=>r.lcP==null?null:r.lcP?'Yes':'Tidak','yt'],[`Apakah Prod ≥ 3 ${qb}`,r=>r.lcC==null?null:r.lcC?'Yes':'Tidak','yt'],sc('lcS')]}:
-  {i:10,t:'LCR',c:[['#AHASS LCR',r=>r.lcF,'c'],[`Prod ≥ 3 ${qa}`,r=>r.lcP,'c'],[`Prod ≥ 3 ${qb}`,r=>r.lcC,'c'],['Growth',r=>piG(r.lcP,r.lcC),'g'],['%AHASS Prod ≥ 3',r=>r.lcF?r.lcC/r.lcF:null,'p'],sc('lcS')]},
+  {i:10,t:'LCR',c:[['#AHASS LCR',r=>r.lcF,'c'],['%AHASS LCR',r=>(r.lcD||{}).aR,'p',0,'÷ Jml AHASS'],['Score AHASS LCR',r=>(r.lcD||{}).aS,'v1',0,'bobot 5%'],[`Prod ≥ 3 ${qa}`,r=>r.lcP,'c'],[`Prod ≥ 3 ${qb}`,r=>r.lcC,'c'],['Growth',r=>piG(r.lcP,r.lcC),'g',0,'bobot 30%'],['%AHASS Prod ≥ 3',r=>r.lcF?r.lcC/r.lcF:null,'p',0,'bobot 70%'],['Nilai Growth',r=>(r.lcD||{}).sg,'v1',0,'× 30%'],['Nilai %AHASS',r=>(r.lcD||{}).sp,'v1',0,'× 70%'],['Score Growth & %AHASS',r=>(r.lcD||{}).gs,'v1',0,'bobot 10%'],sc('lcS')]},
   lv==='ahass'?{i:11,t:'Mech Trained',c:[['TTL 2',r=>r.trK[1],'cv'],['TTL 3',r=>r.trK[2],'cv'],['Untrained',r=>r.trK[0],'cv'],sc('trS')]}:{i:11,t:'Mech Trained',c:[sc('trS')]},
   lv==='ahass'?{i:12,t:'GMB',c:[['Nilai GMB',r=>r.trK[3],'cv'],['Ach ≥ Target',r=>r.gmO==null?null:r.gmO?'Yes':'Tidak','yt'],sc('gmS')]}:
   {i:12,t:'GMB',c:[['#AHASS dinilai GMB',r=>r.gmD,'c'],['Σ skor GMB AHASS',r=>r.gmD&&r.gmS!=null?r.gmS*r.gmD:null,'c'],sc('gmS')]},
@@ -963,8 +972,9 @@ function piRumus(i,cj){
  let skor='',tb='',cnt='';
  if([0,3,4,5].includes(i)){skor=`<span class="f">Score = tier %Ach</span>`;tb=ach}
  else if(i===2){skor=`<span class="f">Score = tier deviasi</span> (makin kecil deviasi makin tinggi skor)`;tb=tabel(T.NMS,v=>pct(v,2),'Tabel skor deviasi NMS','')}
- else if([1,6,7,8,9].includes(i)||(i===10&&!pctM)){cnt=i===6&&lv==='ahass'?`Kolom ${kol[0]} dan ${kol[1]} = revenue Part + Oli per UE AHASS ini; growth dan skor memakai status (1 = ≥ ${piRb()}, 0 = tidak).`:i===1&&lv==='ahass'?`Kolom ${kol[0]} dan ${kol[1]} = %Ach UE AHASS ini; growth dan skor memakai status Ach (1 = Ach ≥ 100%, 0 = tidak).`:i===7||i===8?`Kolom ${kol[0]} dan ${kol[1]} = jumlah AHASS yang memenuhi kriteria di bulan ke-2 dan ke-3 kuartal.`:`Kolom ${kol[0]} dan ${kol[1]} = jumlah AHASS yang memenuhi kriteria di kuartal lalu dan kuartal ini${lv==='ahass'?' (1 = memenuhi, 0 = tidak)':' (rata-rata per bulan)'}.`;
-  skor=`<span class="f">Score = 30% × nilai growth + 70% × nilai %Cont.</span><br>Khusus: ${kol[0]} = ${kol[1]} = 0 → Score 0; semua AHASS memenuhi (%Cont. 100%) → Score 100.`;tb=gr+por(i===1?T.PCL:T.PU)}
+ else if([1,6,7,8,9,10].includes(i)){cnt=i===6&&lv==='ahass'?`Kolom ${kol[0]} dan ${kol[1]} = revenue Part + Oli per UE AHASS ini; growth dan skor memakai status (1 = ≥ ${piRb()}, 0 = tidak).`:i===1&&lv==='ahass'?`Kolom ${kol[0]} dan ${kol[1]} = %Ach UE AHASS ini; growth dan skor memakai status Ach (1 = Ach ≥ 100%, 0 = tidak).`:i===10?`#AHASS LCR = AHASS yang ditandai LCR. %AHASS LCR = #AHASS LCR ÷ Jml AHASS yang dipegang SE; Score AHASS LCR = tier dari %AHASS LCR (tabel paling bawah). ${kol[3]} dan ${kol[4]} = AHASS LCR dengan produktivitas ≥ ${prm.lcrMin||3} FT-FR per hari (Σ 3 bulan ÷ ${prm.lcrHari||75} hari) di kuartal lalu dan kuartal ini. Growth = ${kol[4]} ÷ ${kol[3]} − 1; %AHASS = ${kol[2]} ÷ #AHASS LCR.`:i===7||i===8?`Kolom ${kol[0]} dan ${kol[1]} = jumlah AHASS yang memenuhi kriteria di bulan ke-2 dan ke-3 kuartal.`:`Kolom ${kol[0]} dan ${kol[1]} = jumlah AHASS yang memenuhi kriteria di kuartal lalu dan kuartal ini${lv==='ahass'?' (1 = memenuhi, 0 = tidak)':' (rata-rata per bulan)'}.`;
+  const k0=i===10?kol[3]:kol[0],k1=i===10?kol[4]:kol[1],pl=i===10?'%AHASS Prod ≥ 3':'%Cont.';
+  skor=i===10?`<span class="f">Score Growth & %AHASS = 30% × nilai growth + 70% × nilai ${pl}</span><br><span class="f">Score = (10 × Score Growth & %AHASS + 5 × Score AHASS LCR) ÷ 15</span> (bobot 10% + 5% = 15%)<br>Khusus Score Growth & %AHASS: ${k0} = ${k1} = 0 → 0; semua AHASS LCR memenuhi (${pl} 100%) → 100.`:`<span class="f">Score = 30% × nilai growth + 70% × nilai ${pl}</span><br>Khusus: ${k0} = ${k1} = 0 → Score 0; ${i===10?'semua AHASS LCR memenuhi':'semua AHASS memenuhi'} (${pl} 100%) → Score 100.`;tb=gr+por(i===1?T.PCL:T.PU);if(i===10)tb=tb.replace(/%Cont\./g,'%AHASS Prod ≥ 3')+`<h4>Score AHASS LCR (%AHASS LCR = #AHASS LCR ÷ Jml AHASS)</h4><table><thead><tr><th>Range</th><th>Skor</th></tr></thead><tbody>${[['≤ 50%',25],['&gt; 50% s.d. ≤ 75%',50],['&gt; 75% s.d. ≤ 95%',75],['&gt; 95% s.d. ≤ 100%',100],['&gt; 100%',0]].map(([r,b])=>`<tr><td>${r}</td><td><b>${b}</b></td></tr>`).join('')}</tbody></table>`}
  else if(i===10){cnt=`#AHASS LCR = AHASS yang ditandai LCR. Prod ≥ 3 = AHASS LCR dengan produktivitas ≥ ${prm.lcrMin||3} FT-FR per hari (Σ 3 bulan ÷ ${prm.lcrHari||75} hari).`;skor=`<span class="f">%AHASS Prod ≥ 3 = Prod ≥ 3 ${QN} ÷ #AHASS LCR</span><br><span class="f">Score = %AHASS Prod ≥ 3 × 100</span> (maks 100)`}
  else if(i===11){skor=`Per AHASS: <span class="f">50% × skor mekanik belum training + 50% × skor porsi TTL 2+3</span>; Score ${lv==='ahass'?'AHASS':'SE'} = rata-rata AHASS yang datanya lengkap.`;
   tb=tabelTru(T.TRU)+tabel(T.TTL,pc,'Skor porsi TTL 2+3','')}
